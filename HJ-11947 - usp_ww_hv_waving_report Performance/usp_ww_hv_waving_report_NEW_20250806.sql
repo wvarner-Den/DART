@@ -1,0 +1,474 @@
+USE [AAD]
+GO
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+CREATE OR ALTER PROCEDURE [dbo].[usp_ww_hv_waving_report_BMV]
+	@in_ww_username						NVARCHAR(50),
+	@in_wh_id							NVARCHAR(30),
+	@in_date_range						NVARCHAR(10),
+	@in_promise_date_start				NVARCHAR(30),
+	@in_promise_date_end				NVARCHAR(30),
+	@in_rel_only						INT, 
+	@in_max_cube						NVARCHAR(30),
+	@in_max_orders						NVARCHAR(30),
+	@in_carrier							NVARCHAR(30),
+	@in_service_level					NVARCHAR(30),
+	@in_item_number						NVARCHAR(30),
+	@in_transit_days					NVARCHAR(10),
+	@in_max_sku_count					NVARCHAR(30),
+	@in_customer						NVARCHAR(30),
+	@in_filter							NVARCHAR(30),
+	@in_load_number						NVARCHAR(30),
+	@in_max_piece_count					NVARCHAR(30),
+	@in_pack_stage_loc					NVARCHAR(30) = null,
+	@in_ship_today_only					INT,
+    @in_past_due_only					INT,					
+	@in_vas_req							INT = 0,
+    @in_packing_list_req				INT = 0,
+	@in_debug							INT = 0,
+	@in_debug_group						INT = 0
+AS
+BEGIN
+
+SET NOCOUNT ON
+BEGIN TRY
+
+	-- Parameter validation and setup
+	DECLARE
+		@local_ww_username			NVARCHAR(50) = @in_ww_username			
+	,	@local_wh_id				NVARCHAR(30) = @in_wh_id				
+	,	@local_date_range			NVARCHAR(10) = @in_date_range			
+	,	@local_date_start			NVARCHAR(30) = @in_promise_date_start	
+	,	@local_date_end				NVARCHAR(30) = @in_promise_date_end		
+	,	@local_rel_only				INT 		 = @in_rel_only				
+	,	@local_max_cube				NVARCHAR(30) = @in_max_cube				
+	,	@local_max_orders			NVARCHAR(30) = @in_max_orders			
+	,	@local_carrier				NVARCHAR(30) = @in_carrier				
+	,	@local_service_level		NVARCHAR(30) = @in_service_level		
+	,	@local_item_number			NVARCHAR(30) = @in_item_number			
+	,	@local_transit_days			NVARCHAR(10) = @in_transit_days			
+	,	@local_max_sku_count		NVARCHAR(30) = @in_max_sku_count		
+	,	@local_customer				NVARCHAR(30) = @in_customer				
+	,	@local_filter				NVARCHAR(30) = @in_filter				
+	,	@local_load_number			NVARCHAR(30) = @in_load_number			
+	,	@local_max_piece_count		NVARCHAR(30) = @in_max_piece_count		
+	,	@local_pack_stage_loc		NVARCHAR(30) = @in_pack_stage_loc		
+	,	@local_ship_today_only		INT			 = @in_ship_today_only		
+	,	@local_past_due_only		INT			 = @in_past_due_only
+	,	@local_packing_list_req		INT			 = @in_packing_list_req
+	,	@local_vas_req				INT			 = @in_vas_req	
+	,	@local_debug				INT			 = @in_debug				
+	,	@local_debug_group			INT			 = @in_debug_group
+
+	-- Parameter validation
+	IF TRY_CONVERT(FLOAT, @local_max_cube) IS NULL AND @local_max_cube <> ''
+	BEGIN
+		RAISERROR('Max Cube is not a valid number.', 16, 1);
+		GOTO EXITLABEL
+	END
+
+	IF TRY_CONVERT(INT, @local_max_sku_count) IS NULL AND @local_max_sku_count <> ''
+	BEGIN
+		RAISERROR('Max SKU Count is not a valid number.', 16, 1);
+		GOTO EXITLABEL
+	END
+
+	IF TRY_CONVERT(INT, @local_max_piece_count) IS NULL AND @local_max_piece_count <> ''
+	BEGIN
+		RAISERROR('Max Pieces is not a valid number.', 16, 1);
+		GOTO EXITLABEL
+	END
+
+	IF TRY_CONVERT(INT, @local_transit_days) IS NULL AND @local_transit_days <> ''
+	BEGIN
+		RAISERROR('Transit Days is not a valid number.', 16, 1);
+		GOTO EXITLABEL
+	END
+
+	-- Set defaults for empty parameters
+	IF @local_max_orders = '' SET @local_max_orders = '999'
+	IF @local_max_piece_count = '' SET @local_max_piece_count = '999'
+
+	-- Clean up previous data
+	DELETE FROM t_ww_hv_group_orders
+	WHERE ww_username = @local_ww_username AND wh_id = @local_wh_id
+
+	DELETE FROM t_ww_wave_build_add_to_wave
+	WHERE ww_username = @local_ww_username AND wh_id = @local_wh_id
+
+	-- Drop temp tables if they exist
+	 DROP TABLE IF EXISTS #ranked_orders
+	 DROP TABLE IF EXISTS #eligible_orders
+	 DROP TABLE IF EXISTS #inventory_check
+	 DROP TABLE IF EXISTS #order_profiles
+	 DROP TABLE IF EXISTS #profile_groups
+
+	-- Create initial ranked orders with better structure
+	CREATE TABLE #ranked_orders (
+		wh_id NVARCHAR(10),
+		order_number NVARCHAR(30),
+		item_number NVARCHAR(30),
+		uom	NVARCHAR(10),
+		cubic_volume FLOAT,
+		quantity INT,
+		pieces INT,
+		customer NVARCHAR(50),
+		sl_group NVARCHAR(100),
+		order_sku_count INT,
+		order_total_pieces INT,
+		conversion_factor INT,
+		INDEX IX_ranked_orders_main (wh_id, sl_group, item_number, uom, pieces)
+	);
+
+	-- Single query to populate ranked orders with all required calculations
+	INSERT INTO #ranked_orders
+	SELECT 
+		ord.wh_id,
+		ord.order_number,
+		odd.item_number,
+		odd.order_uom,
+		ord.cubic_volume,
+		SUM(odd.qty) as quantity,
+		SUM(odd.qty/uom.conversion_factor) as pieces,
+		cus.customer_name,
+		slg.sl_group,
+		COUNT(DISTINCT odd.item_number) OVER (PARTITION BY ord.order_number) as order_sku_count,
+		SUM(SUM(odd.qty/uom.conversion_factor)) OVER (PARTITION BY ord.order_number) as order_total_pieces,
+		uom.conversion_factor
+	FROM t_order ord WITH (NOLOCK)
+	INNER JOIN t_order_detail odd WITH (NOLOCK) 
+		ON ord.wh_id = odd.wh_id 
+		AND ord.order_number = odd.order_number
+	INNER JOIN t_item_uom uom WITH (NOLOCK)
+		ON odd.wh_id = uom.wh_id 
+		AND odd.item_number = uom.item_number 
+		AND odd.order_uom = uom.uom
+	LEFT JOIN t_outbound_shipment_orders oso WITH (NOLOCK) 
+		ON ord.order_number = oso.order_number 
+		AND ord.wh_id = oso.wh_id
+	LEFT JOIN t_outbound_load_shipments ols WITH (NOLOCK) 
+		ON ols.shipment_number = oso.shipment_number 
+		AND ols.wh_id = oso.wh_id
+	INNER JOIN t_customer cus WITH (NOLOCK) 
+		ON ord.customer_code = cus.customer_code  
+	INNER JOIN t_customer_national nat WITH (NOLOCK) 
+		ON cus.consolidated_customer_number = nat.customer_code
+	LEFT OUTER JOIN t_problem_item pri WITH (NOLOCK)
+		ON pri.wh_id = ord.wh_id 
+		AND pri.order_number = ord.order_number
+	INNER JOIN t_carrier car WITH (NOLOCK)
+		ON ord.carrier_code = car.carrier_code
+	INNER JOIN t_carrier_sl_matrix slm WITH (NOLOCK)
+		ON slm.carrier_code_id = car.carrier_id
+	INNER JOIN t_carrier_sl_group slg WITH (NOLOCK)
+		ON slg.id = slm.sl_group_id AND slg.wh_id = ord.wh_id
+	WHERE ord.wh_id = @local_wh_id
+		AND (@local_load_number = '' OR ols.load_number = @local_load_number)
+		AND	(
+			    @local_date_range = 'NONE'
+			OR (@local_date_range = 'PROMISE'		AND CAST(ord.promised_date AS DATE) BETWEEN @local_date_start AND @local_date_end)
+			OR (@local_date_range = 'PLANNEDOUT'	AND CAST(ord.planned_outbound_date AS DATE) BETWEEN @local_date_start AND @local_date_end)
+			OR (@local_date_range = 'EOESTART'		AND CAST(ord.eoe_ship_start_date AS DATE) BETWEEN @local_date_start AND @local_date_end)	
+			OR (@local_date_range = 'EOEEND'		AND CAST(ord.eoe_ship_end_date AS DATE) BETWEEN @local_date_start AND @local_date_end)		
+		)
+		AND (@local_rel_only = 0 OR ord.ship_status = 'REL')
+		AND (@local_carrier = '' OR ord.carrier_code = @local_carrier)
+		AND (@local_item_number = '' OR (odd.item_number = @local_item_number))
+		AND (@local_service_level = '' OR ord.carrier_code IN (	
+			SELECT car.carrier_code
+			FROM t_carrier_sl_matrix slm WITH (NOLOCK)
+			INNER JOIN t_carrier car WITH (NOLOCK) ON slm.carrier_code_id = car.carrier_id
+			WHERE slm.sl_group_id = @local_service_level))
+		AND (@local_transit_days = '' OR ord.forecast_days = @local_transit_days)
+		AND (@local_customer = '' OR nat.customer_code = @local_customer)
+		AND ord.status NOT IN ('CANCELED', 'SHIPPED', 'LOADED', 'CRTNERROR', 'RELEASED')
+		AND pri.unique_id IS NULL
+		AND ord.wave_id IS NULL
+		AND (@local_past_due_only = 0 OR (
+			ISNULL(TRY_CAST(ord.eoe_ship_end_date AS DATE), '1900-01-01') < CAST(GETDATE() AS DATE) 
+			OR ISNULL(TRY_CAST(ord.deliver_deadline AS DATE), '1900-01-01') < CAST(GETDATE() AS DATE)
+		))
+		AND (@local_ship_today_only = 0 OR (
+			ISNULL(TRY_CAST(ord.eoe_ship_end_date AS DATE), '1900-01-01') <= CAST(GETDATE() AS DATE)
+		))
+		AND (
+			(ISNULL(@local_packing_list_req, 0) = 0 AND ISNULL(nat.print_packing_slip_flag, N'') <> N'Y')
+			OR (ISNULL(@local_packing_list_req, 0) = 1 AND ISNULL(nat.print_packing_slip_flag, N'') = N'Y')
+		)
+	GROUP BY ord.wh_id, ord.order_number, odd.item_number, odd.order_uom, ord.cubic_volume, 
+			 cus.customer_name, slg.sl_group, uom.conversion_factor
+
+	-- Remove orders that exceed limits
+	DELETE FROM #ranked_orders 
+	WHERE order_sku_count > CAST(@local_max_sku_count AS INT)
+	   OR order_total_pieces > CAST(@local_max_piece_count AS INT)
+
+	-- Handle VAS filtering in set-based approach
+	IF ISNULL(@local_vas_req, 0) = 0
+	BEGIN
+			-- Remove orders with VAS when VAS not required
+			DELETE ro FROM #ranked_orders ro
+			WHERE EXISTS (
+				SELECT 1 FROM t_order_vas_code ovc WITH (NOLOCK) 
+				WHERE ovc.wh_id = ro.wh_id AND ovc.order_number = ro.order_number
+			)
+			OR EXISTS (
+				SELECT 1 FROM t_order_detail_vas_code odvc WITH (NOLOCK) 
+				WHERE odvc.wh_id = ro.wh_id AND odvc.order_number = ro.order_number
+			)
+			-- Add VAS assignment logic here as needed
+		END
+	ELSE
+		BEGIN
+			-- Remove orders without VAS when VAS required
+			DELETE ro FROM #ranked_orders ro
+			WHERE NOT EXISTS (
+				SELECT 1 FROM t_order_vas_code ovc WITH (NOLOCK) 
+				WHERE ovc.wh_id = ro.wh_id AND ovc.order_number = ro.order_number
+			)
+			AND NOT EXISTS (
+				SELECT 1 FROM t_order_detail_vas_code odvc WITH (NOLOCK) 
+				WHERE odvc.wh_id = ro.wh_id AND odvc.order_number = ro.order_number
+			)
+		END
+
+	-- Create inventory availability table
+	CREATE TABLE #inventory_check (
+		item_number NVARCHAR(30),
+		available_qty INT,
+		INDEX IX_inventory_item (item_number)
+	);
+
+	INSERT INTO #inventory_check
+	SELECT 
+		sto.item_number,
+		SUM(sto.actual_qty) as available_qty
+	FROM t_stored_item sto WITH (NOLOCK)
+	INNER JOIN t_location loc WITH (NOLOCK)
+		ON sto.wh_id = loc.wh_id AND sto.location_id = loc.location_id
+	WHERE sto.wh_id = @local_wh_id
+		AND loc.type IN ('I', 'M')
+		AND sto.item_number IN (SELECT DISTINCT item_number FROM #ranked_orders)
+	GROUP BY sto.item_number
+
+	-- Create order profiles for grouping logic
+	CREATE TABLE #order_profiles (
+		order_number NVARCHAR(30),
+		profile_signature NVARCHAR(MAX),
+		sl_group NVARCHAR(100),
+		sku_count INT,
+		cubic_volume FLOAT,
+		total_pieces INT,
+		INDEX IX_profile_sig (profile_signature, sl_group)
+	);
+
+	INSERT INTO #order_profiles
+	SELECT 
+		ro.order_number,
+		-- Create a signature based on items and UOMs for this order
+		STRING_AGG(CONCAT(ro.item_number, ':', ro.uom), '|') WITHIN GROUP (ORDER BY ro.item_number, ro.uom) as profile_signature,
+		ro.sl_group,
+		ro.order_sku_count,
+		ro.cubic_volume,
+		ro.order_total_pieces
+	FROM #ranked_orders ro
+	GROUP BY ro.order_number, ro.sl_group, ro.order_sku_count, ro.cubic_volume, ro.order_total_pieces
+
+	-- Create profile groups using window functions instead of cursors
+	CREATE TABLE #profile_groups (
+		group_id INT IDENTITY(1,1),
+		profile_signature NVARCHAR(MAX),
+		sl_group NVARCHAR(100),
+		order_count INT,
+		total_cube FLOAT,
+		total_pieces INT,
+		sku_count INT
+	);
+
+	-- Use a CTE to create groups based on running totals
+	WITH OrderSequence AS (
+		SELECT 
+			op.*,
+			ROW_NUMBER() OVER (PARTITION BY profile_signature, sl_group ORDER BY order_number) as seq_num
+		FROM #order_profiles op
+		INNER JOIN #ranked_orders ro ON op.order_number = ro.order_number
+		-- Only include orders where we have sufficient inventory
+		WHERE NOT EXISTS (
+			SELECT 1 
+			FROM #ranked_orders ro2 
+			INNER JOIN #inventory_check ic ON ro2.item_number = ic.item_number
+			WHERE ro2.order_number = op.order_number
+			GROUP BY ro2.order_number
+			HAVING SUM(ro2.quantity) > MIN(ic.available_qty)
+		)
+	),
+	GroupAssignment AS (
+		SELECT 
+			*,
+			-- Calculate running totals to determine group breaks
+			SUM(CASE WHEN cubic_volume <= CAST(@local_max_cube AS FLOAT) THEN cubic_volume ELSE 0 END) 
+				OVER (PARTITION BY profile_signature, sl_group ORDER BY seq_num) as running_cube,
+			ROW_NUMBER() OVER (PARTITION BY profile_signature, sl_group ORDER BY seq_num) as running_count,
+			-- Create group boundaries when limits are exceeded
+			(ROW_NUMBER() OVER (PARTITION BY profile_signature, sl_group ORDER BY seq_num) - 1) 
+				/ CAST(@local_max_orders AS INT) as group_partition
+		FROM OrderSequence
+	)
+	INSERT INTO #profile_groups (profile_signature, sl_group, order_count, total_cube, total_pieces, sku_count)
+	SELECT 
+		profile_signature,
+		sl_group,
+		COUNT(*) as order_count,
+		SUM(cubic_volume) as total_cube,
+		SUM(total_pieces) as total_pieces,
+		MAX(sku_count) as sku_count
+	FROM GroupAssignment
+	WHERE running_cube <= CAST(@local_max_cube AS FLOAT)
+		AND running_count <= CAST(@local_max_orders AS INT)
+	GROUP BY profile_signature, sl_group, group_partition
+
+	-- Create final eligible orders table
+	CREATE TABLE #eligible_orders (
+		wh_id NVARCHAR(10),
+		order_number NVARCHAR(30),
+		item_number NVARCHAR(30),
+		customer NVARCHAR(50),
+		group_id INT,
+		INDEX IX_eligible_group (group_id)
+	);
+
+	-- Insert eligible orders based on the profile groups
+	INSERT INTO #eligible_orders
+	SELECT DISTINCT
+		ro.wh_id,
+		ro.order_number,
+		ro.item_number,
+		ro.customer,
+		pg.group_id
+	FROM #ranked_orders ro
+	INNER JOIN #order_profiles op ON ro.order_number = op.order_number
+	INNER JOIN #profile_groups pg ON op.profile_signature = pg.profile_signature 
+		AND op.sl_group = pg.sl_group
+	-- Ensure full case quantities
+	WHERE EXISTS (
+		SELECT 1
+		FROM #ranked_orders ro2
+		WHERE ro2.order_number = ro.order_number
+			AND ro2.item_number = ro.item_number
+		GROUP BY ro2.item_number, ro2.conversion_factor
+		HAVING SUM(ro2.quantity) % MAX(ro2.conversion_factor) = 0
+	)
+
+	-- Debug output
+	IF @local_debug <> 0
+	BEGIN
+		SELECT '#ranked_orders' as table_name, * FROM #ranked_orders
+		SELECT '#order_profiles' as table_name, * FROM #order_profiles  
+		SELECT '#profile_groups' as table_name, * FROM #profile_groups
+		SELECT '#eligible_orders' as table_name, * FROM #eligible_orders
+	END
+
+	-- Final results query (same as original but optimized)
+	SELECT
+		eor.wh_id,
+		eor.group_id,
+		CAST(MIN(ord.promised_date) AS datetime) AS promised_date,
+		CAST(MIN(ord.planned_outbound_date) AS datetime) AS planned_outbound_date,
+		CAST(MIN(ord.eoe_ship_start_date) AS datetime) AS eoe_ship_start_date,
+		CAST(MIN(ord.eoe_ship_end_date) AS datetime) AS eoe_ship_end_date,
+		STUFF((SELECT DISTINCT ',' + CAST(slg.sl_group AS NVARCHAR(MAX))
+				FROM #eligible_orders eor4
+				INNER JOIN t_order orm WITH (NOLOCK) 
+					ON orm.wh_id = eor4.wh_id 
+					AND orm.order_number = eor4.order_number 
+				INNER JOIN t_carrier car WITH (NOLOCK) 
+					ON orm.carrier_code = car.carrier_code
+				INNER JOIN t_carrier_sl_matrix slm WITH (NOLOCK) 
+					ON slm.carrier_code_id = car.carrier_id
+				INNER JOIN t_carrier_sl_group slg WITH (NOLOCK) 
+					ON slg.id = slm.sl_group_id 
+					AND slg.wh_id = orm.wh_id
+				WHERE eor4.wh_id = eor.wh_id AND eor4.group_id = eor.group_id
+				FOR XML PATH(''), TYPE).value('.', 'NVARCHAR(MAX)'), 1, 1, '') AS service_level,
+		(SELECT SUM(orm.forecast_gelpacks)
+		 FROM t_order orm WITH (NOLOCK)
+		 WHERE orm.wh_id = @local_wh_id
+			AND orm.order_number IN (SELECT DISTINCT order_number 
+									 FROM #eligible_orders 
+									 WHERE wh_id = eor.wh_id 
+									 AND group_id = eor.group_id)
+		) AS total_gelpacks,
+		COUNT(DISTINCT ord.order_number) AS total_order_count,
+			(SELECT COUNT(DISTINCT pkd.container_id)
+			 FROM #eligible_orders eor_container WITH (NOLOCK)
+			 INNER JOIN t_pick_detail_cartonize pkd WITH (NOLOCK) 
+			 ON eor_container.wh_id = pkd.wh_id 
+			 AND eor_container.order_number = pkd.order_number
+			 WHERE eor_container.wh_id = eor.wh_id 
+			 AND eor_container.group_id = eor.group_id
+		) AS container_count,
+		SUM(odd.qty/uom.conversion_factor) AS piece_count,
+		(SELECT SUM(orm.cubic_volume)
+		 FROM t_order orm WITH (NOLOCK)
+		 WHERE orm.wh_id = @local_wh_id
+			AND orm.order_number IN (SELECT DISTINCT order_number 
+									 FROM #eligible_orders 
+									 WHERE wh_id = eor.wh_id 
+									 AND group_id = eor.group_id)
+		) AS total_cube,
+		COUNT(DISTINCT odd.item_number) AS total_skus,
+		STRING_AGG(CAST(eor.order_number AS NVARCHAR(MAX)), ',') AS order_numbers,
+		STRING_AGG(DISTINCT CAST(eor.customer AS NVARCHAR(MAX)), ',') AS customers,
+		'Orders' AS orders_link,
+		@local_pack_stage_loc as pack_stage_loc,
+		STRING_AGG(DISTINCT odd.item_number, ', ') AS items
+	FROM #eligible_orders eor WITH (NOLOCK)
+	INNER JOIN t_order ord WITH (NOLOCK) 
+		ON eor.wh_id = ord.wh_id 
+		AND eor.order_number = ord.order_number
+	INNER JOIN t_order_detail odd WITH (NOLOCK) 
+		ON ord.wh_id = odd.wh_id 
+		AND ord.order_number = odd.order_number 
+		AND eor.item_number = odd.item_number
+	INNER JOIN t_item_uom uom WITH (NOLOCK) 
+		ON odd.wh_id = uom.wh_id 
+		AND odd.item_number = uom.item_number 
+		AND odd.order_uom = uom.uom
+	WHERE ISNULL(odd.cancel_qty, 0) = 0
+	GROUP BY eor.wh_id, eor.group_id, ord.wh_id
+	ORDER BY eor.group_id
+
+	-- Insert into tracking table
+	INSERT INTO t_ww_hv_group_orders (group_id, order_number, ww_username, wh_id)
+	SELECT DISTINCT group_id, order_number, @local_ww_username, @local_wh_id
+	FROM #eligible_orders;
+
+	-- Cleanup
+	DROP TABLE IF EXISTS #ranked_orders;
+	DROP TABLE IF EXISTS #eligible_orders;
+	DROP TABLE IF EXISTS #inventory_check;
+	DROP TABLE IF EXISTS #order_profiles;
+	DROP TABLE IF EXISTS #profile_groups;
+
+END TRY
+
+BEGIN CATCH
+	IF @@TRANCOUNT > 0 ROLLBACK TRAN
+		
+	DECLARE @ErrorMessage NVARCHAR(4000);
+    DECLARE @ErrorSeverity INT;
+    DECLARE @ErrorState INT;
+
+    SELECT 
+        @ErrorMessage = ERROR_MESSAGE(),
+        @ErrorSeverity = ERROR_SEVERITY(),
+        @ErrorState = ERROR_STATE();
+
+    RAISERROR (@ErrorMessage, @ErrorSeverity, @ErrorState);
+END CATCH
+
+EXITLABEL:
+END

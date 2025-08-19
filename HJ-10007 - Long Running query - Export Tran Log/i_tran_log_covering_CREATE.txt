@@ -1,0 +1,40 @@
+USE AAD
+
+GO
+/***********************************************************************************************************************        
+Index Name:  i_tran_log_covering       
+Database: AAD
+Tables: t_tran_log
+Programmer: Bill Varner 
+Description:
+Drops the original index and renames it to current conventions and then updates the statistics on just that index       
+
+************************************************************************************************************************        
+Example Code: Just Run it 
+************************************************************************************************************************        
+Changelog (User / Date / Comments):      
+	BMV		20250106	Initial Creation  
+************************************************************************************************************************/        
+DROP INDEX IF EXISTS IDX_t_tran_log_Covering ON t_tran_log
+GO 
+
+CREATE NONCLUSTERED INDEX i_tran_log_covering
+ON t_tran_log (
+	wh_id
+,	end_tran_date
+,	tran_type
+)
+INCLUDE (
+	tran_log_id
+,	description
+,	employee_id
+,	item_number
+,	lot_number
+,	uom
+,	tran_qty
+,	outbound_order_number
+,	inbound_order_number
+,	line_number
+)
+GO 
+UPDATE STATISTICS [dbo].[t_tran_log] (i_tran_log_covering);

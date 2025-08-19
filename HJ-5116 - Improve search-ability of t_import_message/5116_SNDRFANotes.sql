@@ -1,0 +1,122 @@
+--SNDRFA
+--	usp_alr_process_recbreak_rma
+USE AAD
+GO
+DECLARE @wh NVARCHAR(10) = N'RE'
+    , @item NVARCHAR(30) = N'ALR19412'
+    , @uom NVARCHAR(20) = N'CS'
+    , @order NVARCHAR(60) = N''
+    , @po NVARCHAR(60) = N''
+    , @load NVARCHAR(8) = N''
+    , @wave NVARCHAR(40) = N''
+    , @hu NVARCHAR(44) = N''
+    , @location NVARCHAR(100) = N''
+    , @fork NVARCHAR(100) = N''
+    , @zone NVARCHAR(20) = N''
+    , @pick_area NVARCHAR(20) = N''
+    , @employee NVARCHAR(20) = N''
+    , @debug INT = 0
+
+--BEGIN TRAN
+
+
+
+--select distinct message_type 
+--from [dbo].[t_import_message]
+--where message_type like 'SNDRFA'
+
+--select top 10 * 
+--from [dbo].[t_import_message]
+--where message_type like 'SNDRFA'
+
+
+--import_msg_id = 636 -- 2019-08-14 11:24:56.813
+
+--Prod 
+-- Import Message
+--{"GeminiInterface":{"FuncId":"XS002E9   ","SndSys":"Gemini","SndRcv":"SND","InterfaceName":"SNDRFA","Reason":"RFABLD","TrnKey":111061930,"Files":[{"FileName":"RFAHDR    ","Fields":[{"FieldName":"MEMOID","FieldValue":"83465943","RecBreak":"S"},{"FieldName":"BLID","FieldValue":"74638078","RecBreak":" "},{"FieldName":"SHIPNB","FieldValue":"01","RecBreak":" "},{"FieldName":"MEMOSTS","FieldValue":"BLD","RecBreak":" "},{"FieldName":"SLSORDID","FieldValue":"83341681","RecBreak":" "},{"FieldName":"ORDSHMID","FieldValue":"01","RecBreak":" "},{"FieldName":"PKUSTSCD","FieldValue":"ARR","RecBreak":" "},{"FieldName":"MMAPSTCD","FieldValue":"APR","RecBreak":" "},{"FieldName":"CTMSHIID","FieldValue":"10421827","RecBreak":" "},{"FieldName":"ADRNAM","FieldValue":"SHAWANGUNK CORRECTIONL","RecBreak":" "},{"FieldName":"ADRNUM","FieldValue":"","RecBreak":" "},{"FieldName":"ADRLN1","FieldValue":"200 QUICK RD","RecBreak":" "},{"FieldName":"ADRLN2","FieldValue":"PO BOX 750","RecBreak":" "},{"FieldName":"ADRLN3","FieldValue":"","RecBreak":" "},{"FieldName":"CITY","FieldValue":"WALLKILL","RecBreak":" "},{"FieldName":"STCD","FieldValue":"NY","RecBreak":" "},{"FieldName":"ZIPCD","FieldValue":"12589","RecBreak":" "},{"FieldName":"WHSID","FieldValue":"MI","RecBreak":" "},{"FieldName":"PHONENB","FieldValue":"8458952081","RecBreak":"E"}]},{"FileName":"RFALIN    ","Fields":[{"FieldName":"LINNUM","FieldValue":"0001","RecBreak":"S"},{"FieldName":"ITEMID","FieldValue":"TTT01238","RecBreak":" "},{"FieldName":"MEMOID","FieldValue":"83465943","RecBreak":" "},{"FieldName":"BLID","FieldValue":"74638078","RecBreak":" "},{"FieldName":"IVCLINNUM","FieldValue":"0002","RecBreak":" "},{"FieldName":"MEMOSTS","FieldValue":"BLD","RecBreak":" "},{"FieldName":"UOMCD","FieldValue":"CS","RecBreak":" "},{"FieldName":"MEMOQTY","FieldValue":"00000001000","RecBreak":" "},{"FieldName":"MEMORSN","FieldValue":"520","RecBreak":" "},{"FieldName":"WHSID","FieldValue":"MI","RecBreak":" "},{"FieldName":"UOMGRPID","FieldValue":"12","RecBreak":" "},{"FieldName":"ORDLNNB","FieldValue":"0002","RecBreak":"E"},{"FieldName":"LINNUM","FieldValue":"0002","RecBreak":"S"},{"FieldName":"ITEMID","FieldValue":"CKK24001","RecBreak":" "},{"FieldName":"MEMOID","FieldValue":"83465943","RecBreak":" "},{"FieldName":"BLID","FieldValue":"74638078","RecBreak":" "},{"FieldName":"IVCLINNUM","FieldValue":"0007","RecBreak":" "},{"FieldName":"MEMOSTS","FieldValue":"BLD","RecBreak":" "},{"FieldName":"UOMCD","FieldValue":"CS","RecBreak":" "},{"FieldName":"MEMOQTY","FieldValue":"00000002000","RecBreak":" "},{"FieldName":"MEMORSN","FieldValue":"520","RecBreak":" "},{"FieldName":"WHSID","FieldValue":"MI","RecBreak":" "},{"FieldName":"UOMGRPID","FieldValue":"12","RecBreak":" "},{"FieldName":"ORDLNNB","FieldValue":"0007","RecBreak":"E"},{"FieldName":"LINNUM","FieldValue":"0003","RecBreak":"S"},{"FieldName":"ITEMID","FieldValue":"NES04140","RecBreak":" "},{"FieldName":"MEMOID","FieldValue":"83465943","RecBreak":" "},{"FieldName":"BLID","FieldValue":"74638078","RecBreak":" "},{"FieldName":"IVCLINNUM","FieldValue":"0029","RecBreak":" "},{"FieldName":"MEMOSTS","FieldValue":"BLD","RecBreak":" "},{"FieldName":"UOMCD","FieldValue":"CS","RecBreak":" "},{"FieldName":"MEMOQTY","FieldValue":"00000001000","RecBreak":" "},{"FieldName":"MEMORSN","FieldValue":"520","RecBreak":" "},{"FieldName":"WHSID","FieldValue":"MI","RecBreak":" "},{"FieldName":"UOMGRPID","FieldValue":"12","RecBreak":" "},{"FieldName":"ORDLNNB","FieldValue":"0029","RecBreak":"E"},{"FieldName":"LINNUM","FieldValue":"0004","RecBreak":"S"},{"FieldName":"ITEMID","FieldValue":"BIC20219","RecBreak":" "},{"FieldName":"MEMOID","FieldValue":"83465943","RecBreak":" "},{"FieldName":"BLID","FieldValue":"74638078","RecBreak":" "},{"FieldName":"IVCLINNUM","FieldValue":"0040","RecBreak":" "},{"FieldName":"MEMOSTS","FieldValue":"BLD","RecBreak":" "},{"FieldName":"UOMCD","FieldValue":"BX","RecBreak":" "},{"FieldName":"MEMOQTY","FieldValue":"00000035000","RecBreak":" "},{"FieldName":"MEMORSN","FieldValue":"520","RecBreak":" "},{"FieldName":"WHSID","FieldValue":"MI","RecBreak":" "},{"FieldName":"UOMGRPID","FieldValue":"36\/12","RecBreak":" "},{"FieldName":"ORDLNNB","FieldValue":"0040","RecBreak":"E"},{"FieldName":"LINNUM","FieldValue":"0005","RecBreak":"S"},{"FieldName":"ITEMID","FieldValue":"BIC20220","RecBreak":" "},{"FieldName":"MEMOID","FieldValue":"83465943","RecBreak":" "},{"FieldName":"BLID","FieldValue":"74638078","RecBreak":" "},{"FieldName":"IVCLINNUM","FieldValue":"0041","RecBreak":" "},{"FieldName":"MEMOSTS","FieldValue":"BLD","RecBreak":" "},{"FieldName":"UOMCD","FieldValue":"BX","RecBreak":" "},{"FieldName":"MEMOQTY","FieldValue":"00000035000","RecBreak":" "},{"FieldName":"MEMORSN","FieldValue":"520","RecBreak":" "},{"FieldName":"WHSID","FieldValue":"MI","RecBreak":" "},{"FieldName":"UOMGRPID","FieldValue":"36\/12","RecBreak":" "},{"FieldName":"ORDLNNB","FieldValue":"0041","RecBreak":"E"}]},{"FileName":"LINMSG    ","Fields":[{"FieldName":"LINSEQNB","FieldValue":"0001","RecBreak":"S"},{"FieldName":"LINMSG","FieldValue":"520 Customer Request","RecBreak":" "},{"FieldName":"MEMOID","FieldValue":"00000000","RecBreak":" "},{"FieldName":"LINMSGNB","FieldValue":"0001","RecBreak":" "},{"FieldName":"MEMOMSGNB","FieldValue":"0001","RecBreak":" "},{"FieldName":"PRTMSGFL","FieldValue":"Y","RecBreak":"E"},{"FieldName":"LINSEQNB","FieldValue":"0001","RecBreak":"S"},{"FieldName":"LINMSG","FieldValue":"520 Customer Request","RecBreak":" "},{"FieldName":"MEMOID","FieldValue":"00000000","RecBreak":" "},{"FieldName":"LINMSGNB","FieldValue":"0002","RecBreak":" "},{"FieldName":"MEMOMSGNB","FieldValue":"0001","RecBreak":" "},{"FieldName":"PRTMSGFL","FieldValue":"Y","RecBreak":"E"},{"FieldName":"LINSEQNB","FieldValue":"0001","RecBreak":"S"},{"FieldName":"LINMSG","FieldValue":"520 Customer Request","RecBreak":" "},{"FieldName":"MEMOID","FieldValue":"00000000","RecBreak":" "},{"FieldName":"LINMSGNB","FieldValue":"0003","RecBreak":" "},{"FieldName":"MEMOMSGNB","FieldValue":"0001","RecBreak":" "},{"FieldName":"PRTMSGFL","FieldValue":"Y","RecBreak":"E"},{"FieldName":"LINSEQNB","FieldValue":"0001","RecBreak":"S"},{"FieldName":"LINMSG","FieldValue":"520 Customer Request","RecBreak":" "},{"FieldName":"MEMOID","FieldValue":"00000000","RecBreak":" "},{"FieldName":"LINMSGNB","FieldValue":"0004","RecBreak":" "},{"FieldName":"MEMOMSGNB","FieldValue":"0001","RecBreak":" "},{"FieldName":"PRTMSGFL","FieldValue":"Y","RecBreak":"E"},{"FieldName":"LINSEQNB","FieldValue":"0001","RecBreak":"S"},{"FieldName":"LINMSG","FieldValue":"520 Customer Request","RecBreak":" "},{"FieldName":"MEMOID","FieldValue":"00000000","RecBreak":" "},{"FieldName":"LINMSGNB","FieldValue":"0005","RecBreak":" "},{"FieldName":"MEMOMSGNB","FieldValue":"0001","RecBreak":" "},{"FieldName":"PRTMSGFL","FieldValue":"Y","RecBreak":"E"}]}]}}
+
+
+--DECLARE @json NVARCHAR(MAX)
+--	SELECT @json = import_message
+--	FROM t_import_message WITH(NOLOCK)
+--	WHERE import_msg_id = 38758
+ 
+
+
+--Update t_import_message
+--SET import_message  = '{"GeminiInterface":{"FuncId":"XS002E9   ","SndSys":"Gemini","SndRcv":"SND","InterfaceName":"SNDRFA","Reason":"RFABLD","TrnKey":111061930,"Files":[{"FileName":"RFAHDR    ","Fields":[{"FieldName":"MEMOID","FieldValue":"83465943","RecBreak":"S"},{"FieldName":"BLID","FieldValue":"74638078","RecBreak":" "},{"FieldName":"SHIPNB","FieldValue":"01","RecBreak":" "},{"FieldName":"MEMOSTS","FieldValue":"BLD","RecBreak":" "},{"FieldName":"SLSORDID","FieldValue":"83341681","RecBreak":" "},{"FieldName":"ORDSHMID","FieldValue":"01","RecBreak":" "},{"FieldName":"PKUSTSCD","FieldValue":"ARR","RecBreak":" "},{"FieldName":"MMAPSTCD","FieldValue":"APR","RecBreak":" "},{"FieldName":"CTMSHIID","FieldValue":"10421827","RecBreak":" "},{"FieldName":"ADRNAM","FieldValue":"SHAWANGUNK CORRECTIONL","RecBreak":" "},{"FieldName":"ADRNUM","FieldValue":"","RecBreak":" "},{"FieldName":"ADRLN1","FieldValue":"200 QUICK RD","RecBreak":" "},{"FieldName":"ADRLN2","FieldValue":"PO BOX 750","RecBreak":" "},{"FieldName":"ADRLN3","FieldValue":"","RecBreak":" "},{"FieldName":"CITY","FieldValue":"WALLKILL","RecBreak":" "},{"FieldName":"STCD","FieldValue":"NY","RecBreak":" "},{"FieldName":"ZIPCD","FieldValue":"12589","RecBreak":" "},{"FieldName":"WHSID","FieldValue":"MI","RecBreak":" "},{"FieldName":"PHONENB","FieldValue":"8458952081","RecBreak":"E"}]},{"FileName":"RFALIN    ","Fields":[{"FieldName":"LINNUM","FieldValue":"0001","RecBreak":"S"},{"FieldName":"ITEMID","FieldValue":"TTT01238","RecBreak":" "},{"FieldName":"MEMOID","FieldValue":"83465943","RecBreak":" "},{"FieldName":"BLID","FieldValue":"74638078","RecBreak":" "},{"FieldName":"IVCLINNUM","FieldValue":"0002","RecBreak":" "},{"FieldName":"MEMOSTS","FieldValue":"BLD","RecBreak":" "},{"FieldName":"UOMCD","FieldValue":"CS","RecBreak":" "},{"FieldName":"MEMOQTY","FieldValue":"00000001000","RecBreak":" "},{"FieldName":"MEMORSN","FieldValue":"520","RecBreak":" "},{"FieldName":"WHSID","FieldValue":"MI","RecBreak":" "},{"FieldName":"UOMGRPID","FieldValue":"12","RecBreak":" "},{"FieldName":"ORDLNNB","FieldValue":"0002","RecBreak":"E"},{"FieldName":"LINNUM","FieldValue":"0002","RecBreak":"S"},{"FieldName":"ITEMID","FieldValue":"CKK24001","RecBreak":" "},{"FieldName":"MEMOID","FieldValue":"83465943","RecBreak":" "},{"FieldName":"BLID","FieldValue":"74638078","RecBreak":" "},{"FieldName":"IVCLINNUM","FieldValue":"0007","RecBreak":" "},{"FieldName":"MEMOSTS","FieldValue":"BLD","RecBreak":" "},{"FieldName":"UOMCD","FieldValue":"CS","RecBreak":" "},{"FieldName":"MEMOQTY","FieldValue":"00000002000","RecBreak":" "},{"FieldName":"MEMORSN","FieldValue":"520","RecBreak":" "},{"FieldName":"WHSID","FieldValue":"MI","RecBreak":" "},{"FieldName":"UOMGRPID","FieldValue":"12","RecBreak":" "},{"FieldName":"ORDLNNB","FieldValue":"0007","RecBreak":"E"},{"FieldName":"LINNUM","FieldValue":"0003","RecBreak":"S"},{"FieldName":"ITEMID","FieldValue":"NES04140","RecBreak":" "},{"FieldName":"MEMOID","FieldValue":"83465943","RecBreak":" "},{"FieldName":"BLID","FieldValue":"74638078","RecBreak":" "},{"FieldName":"IVCLINNUM","FieldValue":"0029","RecBreak":" "},{"FieldName":"MEMOSTS","FieldValue":"BLD","RecBreak":" "},{"FieldName":"UOMCD","FieldValue":"CS","RecBreak":" "},{"FieldName":"MEMOQTY","FieldValue":"00000001000","RecBreak":" "},{"FieldName":"MEMORSN","FieldValue":"520","RecBreak":" "},{"FieldName":"WHSID","FieldValue":"MI","RecBreak":" "},{"FieldName":"UOMGRPID","FieldValue":"12","RecBreak":" "},{"FieldName":"ORDLNNB","FieldValue":"0029","RecBreak":"E"},{"FieldName":"LINNUM","FieldValue":"0004","RecBreak":"S"},{"FieldName":"ITEMID","FieldValue":"BIC20219","RecBreak":" "},{"FieldName":"MEMOID","FieldValue":"83465943","RecBreak":" "},{"FieldName":"BLID","FieldValue":"74638078","RecBreak":" "},{"FieldName":"IVCLINNUM","FieldValue":"0040","RecBreak":" "},{"FieldName":"MEMOSTS","FieldValue":"BLD","RecBreak":" "},{"FieldName":"UOMCD","FieldValue":"BX","RecBreak":" "},{"FieldName":"MEMOQTY","FieldValue":"00000035000","RecBreak":" "},{"FieldName":"MEMORSN","FieldValue":"520","RecBreak":" "},{"FieldName":"WHSID","FieldValue":"MI","RecBreak":" "},{"FieldName":"UOMGRPID","FieldValue":"36\/12","RecBreak":" "},{"FieldName":"ORDLNNB","FieldValue":"0040","RecBreak":"E"},{"FieldName":"LINNUM","FieldValue":"0005","RecBreak":"S"},{"FieldName":"ITEMID","FieldValue":"BIC20220","RecBreak":" "},{"FieldName":"MEMOID","FieldValue":"83465943","RecBreak":" "},{"FieldName":"BLID","FieldValue":"74638078","RecBreak":" "},{"FieldName":"IVCLINNUM","FieldValue":"0041","RecBreak":" "},{"FieldName":"MEMOSTS","FieldValue":"BLD","RecBreak":" "},{"FieldName":"UOMCD","FieldValue":"BX","RecBreak":" "},{"FieldName":"MEMOQTY","FieldValue":"00000035000","RecBreak":" "},{"FieldName":"MEMORSN","FieldValue":"520","RecBreak":" "},{"FieldName":"WHSID","FieldValue":"MI","RecBreak":" "},{"FieldName":"UOMGRPID","FieldValue":"36\/12","RecBreak":" "},{"FieldName":"ORDLNNB","FieldValue":"0041","RecBreak":"E"}]},{"FileName":"LINMSG    ","Fields":[{"FieldName":"LINSEQNB","FieldValue":"0001","RecBreak":"S"},{"FieldName":"LINMSG","FieldValue":"520 Customer Request","RecBreak":" "},{"FieldName":"MEMOID","FieldValue":"00000000","RecBreak":" "},{"FieldName":"LINMSGNB","FieldValue":"0001","RecBreak":" "},{"FieldName":"MEMOMSGNB","FieldValue":"0001","RecBreak":" "},{"FieldName":"PRTMSGFL","FieldValue":"Y","RecBreak":"E"},{"FieldName":"LINSEQNB","FieldValue":"0001","RecBreak":"S"},{"FieldName":"LINMSG","FieldValue":"520 Customer Request","RecBreak":" "},{"FieldName":"MEMOID","FieldValue":"00000000","RecBreak":" "},{"FieldName":"LINMSGNB","FieldValue":"0002","RecBreak":" "},{"FieldName":"MEMOMSGNB","FieldValue":"0001","RecBreak":" "},{"FieldName":"PRTMSGFL","FieldValue":"Y","RecBreak":"E"},{"FieldName":"LINSEQNB","FieldValue":"0001","RecBreak":"S"},{"FieldName":"LINMSG","FieldValue":"520 Customer Request","RecBreak":" "},{"FieldName":"MEMOID","FieldValue":"00000000","RecBreak":" "},{"FieldName":"LINMSGNB","FieldValue":"0003","RecBreak":" "},{"FieldName":"MEMOMSGNB","FieldValue":"0001","RecBreak":" "},{"FieldName":"PRTMSGFL","FieldValue":"Y","RecBreak":"E"},{"FieldName":"LINSEQNB","FieldValue":"0001","RecBreak":"S"},{"FieldName":"LINMSG","FieldValue":"520 Customer Request","RecBreak":" "},{"FieldName":"MEMOID","FieldValue":"00000000","RecBreak":" "},{"FieldName":"LINMSGNB","FieldValue":"0004","RecBreak":" "},{"FieldName":"MEMOMSGNB","FieldValue":"0001","RecBreak":" "},{"FieldName":"PRTMSGFL","FieldValue":"Y","RecBreak":"E"},{"FieldName":"LINSEQNB","FieldValue":"0001","RecBreak":"S"},{"FieldName":"LINMSG","FieldValue":"520 Customer Request","RecBreak":" "},{"FieldName":"MEMOID","FieldValue":"00000000","RecBreak":" "},{"FieldName":"LINMSGNB","FieldValue":"0005","RecBreak":" "},{"FieldName":"MEMOMSGNB","FieldValue":"0001","RecBreak":" "},{"FieldName":"PRTMSGFL","FieldValue":"Y","RecBreak":"E"}]}]}}'
+--WHERE [import_msg_id] = 636
+
+--DECLARE @json NVARCHAR(MAX)
+
+--SELECT @json = import_message
+--FROM t_import_message WITH(NOLOCK)
+--WHERE import_msg_id = 636
+
+--	EXEC [usp_alr_process_recbreak_rma]
+--			@in_import_id = 636
+--		,	@in_json = @json
+--		,	@in_debug = 0
+
+
+--select top 10 * 
+--from [dbo].[t_import_message]
+--where message_type like 'SNDRFA'
+--AND [import_msg_id] = 636 
+
+
+-- SNDSOU 
+--select distinct message_type 
+--from [dbo].[t_import_message]
+--where message_type like 'SNDSOU'
+
+--select top 10 * 
+--from [dbo].[t_import_message]
+--where message_type like 'SNDSOU'
+--ORDER BY import_date desc
+-- import_msg_id 
+--  {"GeminiInterface":{"FuncId":"XS005E8   ","SndSys":"Gemini","SndRcv":"SND","InterfaceName":"SNDSOU","Reason":"ORDCMP","TrnKey":66032254,"Files":[{"FileName":"ORDSHP","Fields":[{"FieldName":"SLSORDID","FieldValue":"02383270","RecBreak":"S"},{"FieldName":"ORDSHMID","FieldValue":"01","RecBreak":" "},{"FieldName":"WHSID","FieldValue":"DE","RecBreak":" "},{"FieldName":"DVYADRNB","FieldValue":"01","RecBreak":" "},{"FieldName":"ORDDT","FieldValue":"20160324","RecBreak":" "},{"FieldName":"PRMSHPDT","FieldValue":"20160324","RecBreak":" "},{"FieldName":"RTEID","FieldValue":"5555555555","RecBreak":" "},{"FieldName":"RTEDS","FieldValue":"PCL Orders","RecBreak":" "},{"FieldName":"STOPNB","FieldValue":"1","RecBreak":" "},{"FieldName":"SHPSTS","FieldValue":"BLD","RecBreak":" "},{"FieldName":"CTMSHIID","FieldValue":"10051097","RecBreak":" "},{"FieldName":"CRTDT","FieldValue":"20160324","RecBreak":" "},{"FieldName":"CTMPOID","FieldValue":"","RecBreak":" "},{"FieldName":"CLSRTEFL","FieldValue":"N","RecBreak":" "},{"FieldName":"DVYDT","FieldValue":"20160324","RecBreak":" "},{"FieldName":"EARDVYTM","FieldValue":"00:00","RecBreak":" "},{"FieldName":"LATDVYTM","FieldValue":"00:00","RecBreak":" "},{"FieldName":"ARTRMCD","FieldValue":"F03","RecBreak":" "},{"FieldName":"FRTCHGFL","FieldValue":"","RecBreak":" "},{"FieldName":"ARTRMDS","FieldValue":"Net 7 Days","RecBreak":" "},{"FieldName":"SHPSORCD","FieldValue":"PHO","RecBreak":" "},{"FieldName":"ASNRQFL","FieldValue":"Y","RecBreak":" "},{"FieldName":"EOEXORID","FieldValue":"","RecBreak":" "},{"FieldName":"PROMOID1","FieldValue":"0","RecBreak":" "},{"FieldName":"PROMOID2","FieldValue":"0","RecBreak":" "},{"FieldName":"PROMOID3","FieldValue":"0","RecBreak":" "},{"FieldName":"SHPPRVCD","FieldValue":"","RecBreak":" "},{"FieldName":"SHPSRVCD","FieldValue":"","RecBreak":" "},{"FieldName":"SHPPCKCD","FieldValue":"","RecBreak":" "},{"FieldName":"SHPPAYCD","FieldValue":"","RecBreak":" "},{"FieldName":"SHPRESFL","FieldValue":"","RecBreak":" "},{"FieldName":"SHPSIGFL","FieldValue":"","RecBreak":" "},{"FieldName":"SHPACTID","FieldValue":"","RecBreak":" "},{"FieldName":"TPCMNMDS","FieldValue":"","RecBreak":" "},{"FieldName":"TPSACNDS","FieldValue":"","RecBreak":" "},{"FieldName":"TPAD1DS","FieldValue":"","RecBreak":" "},{"FieldName":"TPAD2DS","FieldValue":"","RecBreak":" "},{"FieldName":"TPAD3DS","FieldValue":"","RecBreak":" "},{"FieldName":"TPCTRYCD","FieldValue":"","RecBreak":" "},{"FieldName":"TPCTYDS","FieldValue":"","RecBreak":" "},{"FieldName":"TPSTCD","FieldValue":"","RecBreak":" "},{"FieldName":"TPZPDS","FieldValue":"","RecBreak":" "},{"FieldName":"TPSPSAPH","FieldValue":"0000000000","RecBreak":" "},{"FieldName":"TPFXPH","FieldValue":"","RecBreak":" "},{"FieldName":"OVSHFMDS","FieldValue":"","RecBreak":" "},{"FieldName":"FSHPRTAID","FieldValue":"","RecBreak":" "},{"FieldName":"CSGBLFL","FieldValue":"","RecBreak":" "},{"FieldName":"CSGBLCD","FieldValue":"","RecBreak":" "},{"FieldName":"CGADRDS","FieldValue":"","RecBreak":" "},{"FieldName":"CGAD1DS","FieldValue":"","RecBreak":" "},{"FieldName":"CGAD2DS","FieldValue":"","RecBreak":" "},{"FieldName":"CGAD3DS","FieldValue":"","RecBreak":" "},{"FieldName":"CGCTYDS","FieldValue":"","RecBreak":" "},{"FieldName":"CSGSTCD","FieldValue":"","RecBreak":" "},{"FieldName":"CSGZPDS","FieldValue":"","RecBreak":" "},{"FieldName":"CGCTRYCD","FieldValue":"","RecBreak":" "},{"FieldName":"CGCTRYDS","FieldValue":"","RecBreak":" "},{"FieldName":"EOSDSTDT","FieldValue":"20160324","RecBreak":" "},{"FieldName":"EOSDENDT","FieldValue":"20160324","RecBreak":" "},{"FieldName":"EOSDDTCD","FieldValue":"DVY","RecBreak":" "},{"FieldName":"EOSDRMCD","FieldValue":"FWD","RecBreak":" "},{"FieldName":"IGSHINFFL","FieldValue":"N","RecBreak":" "},{"FieldName":"TOTLINORD","FieldValue":"0000","RecBreak":" "},{"FieldName":"TOTLINACP","FieldValue":"0000","RecBreak":" "},{"FieldName":"TOTQTYORD","FieldValue":"00000000000","RecBreak":" "},{"FieldName":"TOTQTYACP","FieldValue":"00000000000","RecBreak":" "},{"FieldName":"IVCTOTAM","FieldValue":"000003747","RecBreak":" "},{"FieldName":"SHTAXAM","FieldValue":"000000237","RecBreak":" "},{"FieldName":"SHPTOATTN","FieldValue":"","RecBreak":" "},{"FieldName":"CMRQCNDT","FieldValue":"00000000","RecBreak":" "},{"FieldName":"CMRQDVDT","FieldValue":"00000000","RecBreak":"E"}]},{"FileName":"DELADR","Fields":[{"FieldName":"SLSORDID","FieldValue":"02383270","RecBreak":"S"},{"FieldName":"ORDSHMID","FieldValue":"01","RecBreak":" "},{"FieldName":"WHSID","FieldValue":"DE","RecBreak":" "},{"FieldName":"DVYADRNB","FieldValue":"01","RecBreak":" "},{"FieldName":"CTMNAM","FieldValue":"IS Test Customer","RecBreak":" "},{"FieldName":"ADRNUM","FieldValue":"12650","RecBreak":" "},{"FieldName":"ADRLN1","FieldValue":"E Arapahoe Rd","RecBreak":" "},{"FieldName":"ADRLN2","FieldValue":"","RecBreak":" "},{"FieldName":"ADRLN3","FieldValue":"","RecBreak":" "},{"FieldName":"CITY","FieldValue":"Englewood","RecBreak":" "},{"FieldName":"STCD","FieldValue":"CO","RecBreak":" "},{"FieldName":"ZIPCD","FieldValue":"80112-3901","RecBreak":" "},{"FieldName":"COUNTRY","FieldValue":"USA","RecBreak":"E"}]},{"FileName":"ORDLIN","Fields":[{"FieldName":"SLSORDID","FieldValue":"02383270","RecBreak":"S"},{"FieldName":"ORDSHMID","FieldValue":"01","RecBreak":" "},{"FieldName":"WHSID","FieldValue":"DE","RecBreak":" "},{"FieldName":"ORLNSTCD","FieldValue":"REL","RecBreak":" "},{"FieldName":"LINNUM","FieldValue":"0001","RecBreak":" "},{"FieldName":"ITEMID","FieldValue":"DAD27300","RecBreak":" "},{"FieldName":"ORDQTY","FieldValue":"0000030","RecBreak":" "},{"FieldName":"RSVQTY","FieldValue":"0000000","RecBreak":" "},{"FieldName":"ORDUOM","FieldValue":"CS","RecBreak":" "},{"FieldName":"CTMITMID","FieldValue":"","RecBreak":" "},{"FieldName":"QTYMLTPY","FieldValue":"000","RecBreak":" "},{"FieldName":"CMLNPODS","FieldValue":"","RecBreak":" "},{"FieldName":"EOUOMCD","FieldValue":"","RecBreak":" "},{"FieldName":"SUGRTLAM","FieldValue":"000000000","RecBreak":" "},{"FieldName":"SRNBRQFL","FieldValue":"N","RecBreak":" "},{"FieldName":"CMRQTIQT","FieldValue":"0000","RecBreak":" "},{"FieldName":"CMIMSUFL","FieldValue":"N","RecBreak":" "},{"FieldName":"CMSPIGCD","FieldValue":"","RecBreak":" "},{"FieldName":"EOPVUMCD","FieldValue":"","RecBreak":" "},{"FieldName":"EDOBUMCD","FieldValue":"","RecBreak":" "},{"FieldName":"EDUMRPDS","FieldValue":"","RecBreak":" "},{"FieldName":"CMIMRFDS","FieldValue":"","RecBreak":" "},{"FieldName":"ITMUPECD","FieldValue":"073310273006","RecBreak":" "},{"FieldName":"RLSQTA","FieldValue":"0000000","RecBreak":" "},{"FieldName":"EOGNIMID","FieldValue":"","RecBreak":" "},{"FieldName":"OPETPRAM","FieldValue":"35.1","RecBreak":"E"}]}]}}
+--select * 
+--from [dbo].[t_import_message]
+--where message_type like 'SNDSOU'
+--AND [import_msg_id] = 8067495--8796025
+
+begin tran
+
+
+DECLARE @json NVARCHAR(MAX)
+SELECT @json = import_message
+FROM t_import_message WITH(NOLOCK)
+WHERE import_msg_id = 8067495 -- 8796025
+
+	EXEC [usp_alr_process_recbreak_sales_order_header_5116]
+			@in_import_id = 8067495 --8796025
+		,	@in_json = @json
+		,   @in_deadlock_flag	=  @debug	
+		,	@in_debug = 0
+
+select top 10 * 
+from [dbo].[t_import_message]
+where message_type like 'SNDSOU'
+--ORDER BY import_date DESC
+AND [import_msg_id] = 8067495 --8796025 
+
+--{"GeminiInterface":{"FuncId":"XS005E8   ","SndSys":"Gemini","SndRcv":"SND","InterfaceName":"SNDSOU","Reason":"ORDBLD","TrnKey":70666847,"Files":[{"FileName":"ORDSHP","Fields":[{"FieldName":"SLSORDID","FieldValue":"88912358","RecBreak":"S"},{"FieldName":"ORDSHMID","FieldValue":"01","RecBreak":" "},{"FieldName":"WHSID","FieldValue":"TX","RecBreak":" "},{"FieldName":"PRMSHPDT","FieldValue":"20241210","RecBreak":" "},{"FieldName":"RTEID","FieldValue":"5555555555","RecBreak":" "},{"FieldName":"CLSRTEFL","FieldValue":"N","RecBreak":" "},{"FieldName":"BLID","FieldValue":"88892721","RecBreak":" "},{"FieldName":"IVCNETAM","FieldValue":"239.92","RecBreak":" "},{"FieldName":"SHPSTS","FieldValue":"BLD","RecBreak":"E"}]}]}}
+
+--Update t_import_message
+--SET import_message  = '{"GeminiInterface":{"FuncId":"XS005E8   ","SndSys":"Gemini","SndRcv":"SND","InterfaceName":"SNDSOU","Reason":"ORDBLD","TrnKey":70666847,"Files":[{"FileName":"ORDSHP","Fields":[{"FieldName":"SLSORDID","FieldValue":"88912358","RecBreak":"S"},{"FieldName":"ORDSHMID","FieldValue":"01","RecBreak":" "},{"FieldName":"WHSID","FieldValue":"TX","RecBreak":" "},{"FieldName":"PRMSHPDT","FieldValue":"20241210","RecBreak":" "},{"FieldName":"RTEID","FieldValue":"5555555555","RecBreak":" "},{"FieldName":"CLSRTEFL","FieldValue":"N","RecBreak":" "},{"FieldName":"BLID","FieldValue":"88892721","RecBreak":" "},{"FieldName":"IVCNETAM","FieldValue":"239.92","RecBreak":" "},{"FieldName":"SHPSTS","FieldValue":"BLD","RecBreak":"E"}]}]}}'
+--WHERE [import_msg_id] = 8067495
+
+--update [dbo].[t_import_message]
+--SET [status] = 'E'
+--where message_type like 'SNDSOU'
+--AND [import_msg_id] = 8067495
+
+
+
+
+
+
+ROLLBACK TRAN
+--COMMIT TRAN

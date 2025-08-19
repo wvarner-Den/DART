@@ -1,0 +1,100 @@
+<?xml version="1.0"?>
+<SqlWorkbenchSqlProject xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Name="HJ-10121 - Add Pallet Cube to Scrn">
+  <Items>
+    <LogicalFolder Name="Connections" Type="2" Sorted="true">
+      <Items>
+        <ConnectionNode Name="AZVIHJMSQLWP01:PERFORMANCE\bvarner">
+          <Created>2025-03-31T08:45:57.2124475-06:00</Created>
+          <Type>SQL</Type>
+          <Server>AZVIHJMSQLWP01</Server>
+          <UserName />
+          <Authentication>Windows Authentication</Authentication>
+          <InitialDB>AAD</InitialDB>
+          <LoginTimeout>30</LoginTimeout>
+          <TrustServerCertificate>True</TrustServerCertificate>
+          <HostNameInServerCertificate />
+          <EncryptionOption>True</EncryptionOption>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
+        </ConnectionNode>
+        <ConnectionNode Name="AZVIHJMSQLWU01:PERFORMANCE\bvarner">
+          <Created>2025-03-31T14:25:57.3915546-06:00</Created>
+          <Type>SQL</Type>
+          <Server>AZVIHJMSQLWU01</Server>
+          <UserName />
+          <Authentication>Windows Authentication</Authentication>
+          <InitialDB />
+          <LoginTimeout>30</LoginTimeout>
+          <TrustServerCertificate>True</TrustServerCertificate>
+          <HostNameInServerCertificate />
+          <EncryptionOption>True</EncryptionOption>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
+        </ConnectionNode>
+      </Items>
+    </LogicalFolder>
+    <LogicalFolder Name="Queries" Type="0" Sorted="true">
+      <Items>
+        <FileNode Name="Altered_usp_ldng_find_pt.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:AZVIHJMSQLWU01:True</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>AZVIHJMSQLWU01</AssociatedConnSrvName>
+          <AssociatedConnUserName />
+          <FullPath>Altered_usp_ldng_find_pt.sql</FullPath>
+        </FileNode>
+        <FileNode Name="Backup_usp_ldng_find_pt.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>Backup_usp_ldng_find_pt.sql</FullPath>
+        </FileNode>
+        <FileNode Name="HJ-10121_Queries.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>HJ-10121_Queries.sql</FullPath>
+        </FileNode>
+        <FileNode Name="HJ-10121_Troubleshooting.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>HJ-10121_Troubleshooting.sql</FullPath>
+        </FileNode>
+        <FileNode Name="HJ-10121_usp_ldng_find_pt_20250303.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:AZVIHJMSQLWP01:True</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>AZVIHJMSQLWP01</AssociatedConnSrvName>
+          <AssociatedConnUserName />
+          <FullPath>HJ-10121_usp_ldng_find_pt_20250303.sql</FullPath>
+        </FileNode>
+        <FileNode Name="Original_usp_ldng_find_pt.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>Original_usp_ldng_find_pt.sql</FullPath>
+        </FileNode>
+        <FileNode Name="Test_usp_ldng_find_pt.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>Test_usp_ldng_find_pt.sql</FullPath>
+        </FileNode>
+        <FileNode Name="Testing_usp_ldng_find_pt_20250311.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>Testing_usp_ldng_find_pt_20250311.sql</FullPath>
+        </FileNode>
+        <FileNode Name="usp_ldng_find_pt_BMV.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>usp_ldng_find_pt_BMV.sql</FullPath>
+        </FileNode>
+      </Items>
+    </LogicalFolder>
+    <LogicalFolder Name="Miscellaneous" Type="3" Sorted="true">
+      <Items />
+    </LogicalFolder>
+  </Items>
+</SqlWorkbenchSqlProject>

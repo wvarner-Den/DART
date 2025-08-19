@@ -1,0 +1,22 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# SQL Server Management Studio Solution File, Format Version 20.00
+VisualStudioVersion = 15.0.28307.421
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "HJ-10121 - Add Pallet Cube to Scrn", "HJ-10121 - Add Pallet Cube to Scrn.ssmssqlproj", "{4AB52E39-2AFA-4D59-B96A-85181E0F95C6}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Default|Default = Default|Default
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{4AB52E39-2AFA-4D59-B96A-85181E0F95C6}.Default|Default.ActiveCfg = Default
+		{3E5B6350-21D2-455B-809D-2828B77F3780}.Default|Default.ActiveCfg = Default
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {0C447838-D4C0-4861-B538-01558522A56B}
+	EndGlobalSection
+EndGlobal

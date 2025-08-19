@@ -1,0 +1,107 @@
+USE [AAD]
+GO
+/***********************************************************************************************************************        
+-- Name:  De-Duplicate and recreate indexes on t_pick_detail       
+-- Database:t_pick_detail
+-- Programmer: Bill Varner 
+-- Description:         
+-- 
+************************************************************************************************************************        
+-- Changelog (User / Date / Comments):      
+-- 	BMV		8/8/2025	Initial Creation  
+************************************************************************************************************************/        
+DROP INDEX [IX_t_pick_detail_container_id_wh_id_status] ON [dbo].[t_pick_detail]
+GO
+
+DROP INDEX [IX_t_pick_detail_item_number_wh_id] ON [dbo].[t_pick_detail]
+GO
+
+DROP INDEX [IX_t_pick_detail_order_number_wh_id] ON [dbo].[t_pick_detail]
+GO
+
+DROP INDEX [IX_t_pick_detail_status_user_assigned_wh_id] ON [dbo].[t_pick_detail]
+GO
+
+DROP INDEX [IX_t_pick_detail_status_wh_id] ON [dbo].[t_pick_detail]
+GO
+
+DROP INDEX [IX_t_pick_detail_uom_work_type_item_number_wh_id_replen_put_loc] ON [dbo].[t_pick_detail]
+GO
+
+DROP INDEX [IX_t_pick_detail_wave_id] ON [dbo].[t_pick_detail]
+GO
+
+DROP INDEX [IX_t_pick_detail_work_type_wh_id] ON [dbo].[t_pick_detail]
+GO
+
+DROP INDEX [IX_t_pick_detail_work_type_wh_id_pick_location_status_pallet_batch_id] ON [dbo].[t_pick_detail]
+GO
+
+DROP INDEX [i_pick_detail_cartonization_container_id_wh_id] ON [dbo].[t_pick_detail]
+GO
+-- UAT ONLY
+--DROP INDEX [IX_t_pick_detail_wh_id_pallet_batch_id] ON [dbo].[t_pick_detail]
+--GO
+-- PROD ONLY 
+DROP INDEX [i_pick_detail_informatica] ON [dbo].[t_pick_detail]
+GO
+
+DROP INDEX [i_pick_detail_order_number_wh_id_status] ON [dbo].[t_pick_detail]
+GO
+
+DROP INDEX [i_pick_detail_pallet_batch_id_wh_id] ON [dbo].[t_pick_detail]
+GO
+
+DROP INDEX [i_pick_detail_pb_id_work_type_status_wh_id] ON [dbo].[t_pick_detail]
+GO
+
+DROP INDEX [i_pick_detail_pick_location_work_type_status] ON [dbo].[t_pick_detail]
+GO
+
+DROP INDEX [i_pick_detail_user_wh_type] ON [dbo].[t_pick_detail]
+GO
+
+DROP INDEX [i_t_pick_detail_wh_wrktyp_sts] ON [dbo].[t_pick_detail]
+GO
+
+
+CREATE NONCLUSTERED INDEX [IX_t_pick_detail_location_allocation] ON [dbo].[t_pick_detail]
+(
+	[pick_location] ASC,
+	[work_type] ASC,
+	[status] ASC
+)
+INCLUDE([pick_id],[order_number],[item_number],[planned_quantity],[picked_quantity],[user_assigned],[priority]) WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+
+CREATE NONCLUSTERED INDEX [IX_t_pick_detail_main] ON [dbo].[t_pick_detail]
+(
+	[pick_id] ASC
+)
+INCLUDE([wh_id],[work_type],[status]) WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+
+CREATE NONCLUSTERED INDEX [IX_t_pick_detail_order_status] ON [dbo].[t_pick_detail]
+(
+	[order_number] ASC,
+	[wh_id] ASC,
+	[status] ASC
+)
+INCLUDE([wave_id],[pallet_batch_id],[container_id],[load_sequence],[cartonization_container_id]) WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+
+CREATE NONCLUSTERED INDEX [IX_t_pick_detail_pallet_batch] ON [dbo].[t_pick_detail]
+(
+	[pallet_batch_id] ASC,
+	[wh_id] ASC
+)
+INCLUDE([order_number],[item_number],[container_id],[pick_location],[planned_quantity],[picked_quantity]) WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+
+CREATE NONCLUSTERED INDEX [IX_t_pick_detail_wave] ON [dbo].[t_pick_detail]
+(
+	[wave_id] ASC
+)
+INCLUDE([pick_area],[planned_quantity],[picked_quantity],[item_number],[pick_location]) WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, SORT_IN_TEMPDB = OFF, DROP_EXISTING = OFF, ONLINE = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
+GO
+

@@ -1,0 +1,22 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# SQL Server Management Studio Version 21
+VisualStudioVersion = 17.14.36127.28 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "ProjectScripts", "ProjectScripts.ssmssqlproj", "{42D9C3D8-6F4D-DFCC-80AC-647A79DD3F5D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Default|Default = Default|Default
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{42D9C3D8-6F4D-DFCC-80AC-647A79DD3F5D}.Default|Default.ActiveCfg = Default
+		{FCBAE1AF-5BEB-4E8E-B730-9D9C7EA3109E}.Default|Default.ActiveCfg = Default
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {DAFE29CA-792A-497A-952D-C2390FB51B11}
+	EndGlobalSection
+EndGlobal

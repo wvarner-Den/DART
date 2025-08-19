@@ -1,0 +1,76 @@
+USE AAD 
+GO 
+
+/**************************************************************************************************        
+-- Proc Name:         
+-- Database: AAD
+-- Tables Modified: 
+--			t_po_comment
+--			t_po_detail_comment
+--			t_po_detail
+--
+-- Programmer: Bill Varner 
+-- Description: Increase various comment fields in tables so the comments from Gemini are not truncated 
+--		t_po_comment = comment_text NVARCHAR(70) NOT NULL - Increase to 100
+--		t_po_detail_comment =  comment_text NVARCHAR(70) NOT NULL - Increase to 100
+--		t_po_detail = line_comments NVARCHAR(50) NULL  - Increase to 100
+-- 
+-- ************************************************************************************************       
+-- Example Code: 
+-- Just run the script in SSMS connected to the server to be modified
+-- ************************************************************************************************        
+-- Changelog (User / Date / Comments):      
+-- 	BMV		2025002	Initial Creation  
+**************************************************************************************************/   
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+
+	ALTER TABLE t_po_comment 
+	ALTER COLUMN comment_text NVARCHAR(100) NOT NULL
+	GO
+	ALTER TABLE t_po_detail_comment 
+	ALTER COLUMN comment_text NVARCHAR(100) NOT NULL
+	GO
+	ALTER TABLE t_po_detail 
+	ALTER COLUMN line_comments NVARCHAR(100) NULL
+
+USE ARCH
+GO
+
+	ALTER TABLE [AADUtilUser].[t_po_comment_HIST]
+	ALTER COLUMN comment_text NVARCHAR(100) NOT NULL
+	GO
+	ALTER TABLE [AADUtilUser].[t_po_detail_comment_HIST]
+	ALTER COLUMN comment_text NVARCHAR(100) NOT NULL
+	GO
+	ALTER TABLE [AADUtilUser].[t_po_detail_HIST]
+	ALTER COLUMN line_comments NVARCHAR(100) NULL
+
+--- COMPLETE ---
+
+/************** ROLLBACK **************************/
+--	USE AAD 
+--	GO 
+--		ALTER TABLE t_po_comment 
+--		ALTER COLUMN comment_text NVARCHAR(70) NOT NULL
+--		GO
+--		ALTER TABLE t_po_detail_comment 
+--		ALTER COLUMN comment_text NVARCHAR(70) NOT NULL
+--		GO
+--		ALTER TABLE t_po_detail 
+--		ALTER COLUMN line_comments NVARCHAR(50) NULL
+--		GO
+
+--	USE ARCH 
+--	GO 
+--		ALTER TABLE [AADUtilUser].[t_po_comment_HIST]
+--		ALTER COLUMN comment_text NVARCHAR(70) NOT NULL
+--		GO
+--		ALTER TABLE [AADUtilUser].[t_po_detail_comment_HIST] 
+--		ALTER COLUMN comment_text NVARCHAR(70) NOT NULL
+--		GO
+--		ALTER TABLE [AADUtilUser].[t_po_detail_HIST]
+--		ALTER COLUMN line_comments NVARCHAR(50) NULL
+/************** END ROLLBACK ************************/

@@ -1,0 +1,27 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# SQL Server Management Studio Solution File, Format Version 20.00
+VisualStudioVersion = 15.0.28307.421
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{87357135-E14F-497D-AA50-65161D51C489}"
+	ProjectSection(SolutionItems) = preProject
+		Optimized_usp_find_hv_pick.sql = Optimized_usp_find_hv_pick.sql
+		Optimized_usp_find_pick_loc.sql = Optimized_usp_find_pick_loc.sql
+		Original_usp_find_hv_pick.sql = Original_usp_find_hv_pick.sql
+		Original_usp_find_pick_loc.sql = Original_usp_find_pick_loc.sql
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Default|Default = Default|Default
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{22D87B46-B681-48A3-8ABE-E4D624DF5523}.Default|Default.ActiveCfg = Default
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {AE0EFCDB-AF77-4B63-80CF-826D4075E7C9}
+	EndGlobalSection
+EndGlobal

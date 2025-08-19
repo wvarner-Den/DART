@@ -1,0 +1,45 @@
+﻿{
+	"definitions": {
+		"GeminiInterface": {
+			"InterfaceName": "MSTCTM",
+			"TargetSystem": "HighJump",
+			"ReasonCode": "NATIONAL",
+			"InsUpdDlt": "Insert",
+			"CMNATL": {
+				"STEREFDS": "",
+				"SPNMDS": "",
+				"ORDPRINB": "",
+				"INDCTNFL": "",
+				"LBLPCKFL": "",
+				"PALTZFL": "",
+				"PALPCKFL": "",
+				"DOCLSTCD": "",
+				"PCKATRCD": "",
+				"CTNLSTCD": "",
+				"BOLSVACD": "",
+				"PIKTYPCD": "",
+				"CNRMAXWT": "",
+				"UC128FCD": "",
+				"PIKSEPFL": "",
+				"CMDLSMFL": "",
+				"UC128LCD": "",
+				"ALMRORFL": "",
+				"CMSHCTCD": "",
+				"UCAPFMCD": "",
+				"PPCFRMCD": "",
+				"CPUPONFL": "",
+				"OTCNMTFL": "",
+				"PKEDRQFL": "",
+				"RTIMRPFL": "",
+				"CMDFGPNM": "",
+				"MSTFILFL": "",
+				"PPOVFL": "",
+				"OVRADRFL": "",
+				"GMPLFL": "",
+				"GMSLFL": "", 
+				"GMSRCD": "",
+				"XIHJCD": ""
+			}
+		}
+	}
+}

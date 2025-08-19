@@ -1,0 +1,21 @@
+CREATE NONCLUSTERED INDEX i_tran_log_covering
+ON t_tran_log (
+	wh_id
+,	end_tran_date
+,	end_tran_time
+,	tran_type
+,	tran_log_id
+)
+INCLUDE (
+	description
+,	employee_id
+,	item_number
+,	lot_number
+,	uom
+,	tran_qty
+,	outbound_order_number
+,	inbound_order_number
+,	line_number
+)
+
+UPDATE STATISTICS t_tran_log

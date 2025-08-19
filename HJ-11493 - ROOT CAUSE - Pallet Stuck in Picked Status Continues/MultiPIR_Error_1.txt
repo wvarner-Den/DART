@@ -1,0 +1,1321 @@
+   4:              Dialog: PRMT-1:OPT-LINES-S                                           PASSED  Next Instruction: 6
+Go Entered
+Single Step Entered
+Go Entered
+  27:             Compare: Dialog Field = ""?                                           FAILED  Next Instruction: 28
+ENTERING: WA.DBExec usp_orp_verify_pull_lpn
+SQL STATEMENT { DECLARE @out_sysshort NVARCHAR ( 20 ) , @out_deadlock_flag INT , @out_flag_drop INT , @out_lpn NVARCHAR ( 44 ) , @out_single_rp_flag INT , @out_multi_pir_ovg_flag INT , @out_pir_keep_qty NVARCHAR ( 20 ) EXEC [dbo].[usp_orp_verify_pull_lpn] /*Standard Variables*/ @out_sysshort = @out_sysshort OUTPUT , @out_deadlock_flag = @out_deadlock_flag OUTPUT , @in_employee_id = 'HQLLARSO' , @in_device_id = 'WT_36' , @in_wh_id = 'DE' , @in_fork_id = 'HQLLARSO' /*Specific Variables*/ , @in_dialog_field = 'PIRPUT024' , @in_location_id = 'DD02A7' , @in_sugg_lpn = 'PIRPUT024' , @in_item_number = 'KEL31732' , @in_expiration = '123024' , @in_pick_id = '43706942' , @in_flag_drop = 1 , @out_flag_drop = @out_flag_drop OUTPUT , @out_lpn = @out_lpn OUTPUT , @out_single_rp_flag = @out_single_rp_flag OUTPUT , @out_multi_pir_ovg_flag = @out_multi_pir_ovg_flag OUTPUT , @out_pir_keep_qty = @out_pir_keep_qty OUTPUT SELECT @out_sysshort , @out_deadlock_flag , @out_flag_drop , @out_lpn , @out_single_rp_flag , @out_multi_pir_ovg_flag , @out_pir_keep_qty}
+----  0 1 PIRPUT024 1 0 60
+-------- ( 1 row affected )
+   1:            Database: Exec usp_orp_verify_pull_lpn                                 PASSED  Next Instruction: 2
+   2:             Compare: Deadlock Flag = 1?                                           FAILED  Next Instruction: 4
+   4:             Compare: SYS_SHORTMSG = ""?                                           PASSED  Next Instruction: 5
+   5:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.DBExec usp_orp_verify_pull_lpn
+RETURNING TO: WA.ORP - Scan LPN
+  28:                Call: DBExec usp_orp_verify_pull_lpn                               PASSED  Next Instruction: 29
+  29:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.ORP - Scan LPN
+RETURNING TO: WA._OPCO Replen - ORP
+  14:                Call: ORP - Scan LPN                                               PASSED  Next Instruction: 15
+  15:             Compare: FLAG Multi PIR = 1?                                          PASSED  Next Instruction: 16
+  16:             Compare: FLAG Multi PIR Ovg = 1?                                      FAILED  Next Instruction: 96
+ENTERING: WA.ORP - MUL PIR - Put Qty
+   1:           Calculate: ScrTxt: ORP - MUL PIR Put Qty                                PASSED  Next Instruction: 2
+ENTERING: WA.Enhanced RF Constructor
+   2:           Calculate: RF JSON String = ""                                          PASSED  Next Instruction: 3
+   3:           Calculate: SYS_JSON_DIALOG = ""                                         PASSED  Next Instruction: 4
+   4:           Calculate: RF JSON List String = ""                                     PASSED  Next Instruction: 6
+   6:           Calculate: RF Mask Character = "*"                                      PASSED  Next Instruction: 8
+ENTERING: WA.RF JSON Build LP Contents
+   1:             Compare: Dialog Type = Dialog Type List NoChoice?                     FAILED  Next Instruction: 23
+  23:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.RF JSON Build LP Contents
+RETURNING TO: WA.Enhanced RF Constructor
+   8:                Call: RF JSON Build LP Contents                                    PASSED  Next Instruction: 10
+ENTERING: WA.RF JSON Build List
+   2:           Calculate: Local Dialogs = Dialogs                                      PASSED  Next Instruction: 3
+   3:           Calculate: Local List Row = List Row                                    PASSED  Next Instruction: 4
+   4:           Calculate: Local Max Choices = Max Choices                              PASSED  Next Instruction: 6
+   6:             Compare: Dialog Type = Dialog Type Prompt?                            PASSED  Next Instruction: 9
+   9:                List: Dialog - Clear List                                          PASSED  Next Instruction: 28
+  28:                List: MNU - Row Count                                              PASSED  Next Instruction: 29
+  29:             Compare: List Row Count > 0?                                          FAILED  Next Instruction: 41
+  41:           Calculate: List Row = Local List Row                                    PASSED  Next Instruction: 42
+  42:           Calculate: Max Choices = Local Max Choices                              PASSED  Next Instruction: 43
+  43:           Calculate: Dialogs = Local Dialogs                                      PASSED  Next Instruction: 44
+  44:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.RF JSON Build List
+RETURNING TO: WA.Enhanced RF Constructor
+  10:                Call: RF JSON Build List                                           PASSED  Next Instruction: 12
+ENTERING: WA.DB!Exec SF Build RF JSON String
+SQL STATEMENT { SELECT dbo.usf_build_json_string ( NULL , NULL , 'LPN: PIRPUT024' , 'LPN Qty: 60' , 'Qty Needed: 60' , NULL , NULL , NULL , NULL , 'Replenishment' , NULL , NULL , 'QUANTITY' , 'FALSE' , '*' , 'PROMPT' )}
+---- "heading":"Replenishment","content":{"lines":["LPN: PIRPUT024","LPN Qty: 60","Qty Needed: 60"]},"prompt":{"default":"","display_value":"QUANTITY","masked":{"on":"FALSE","char":"*"}}
+-------- ( 1 row affected )
+   1:            Database: Exec SF Build RF JSON String                                 PASSED  Next Instruction: 3
+   3:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.DB!Exec SF Build RF JSON String
+RETURNING TO: WA.Enhanced RF Constructor
+  12:                Call: DB!Exec SF Build RF JSON String                              PASSED  Next Instruction: 14
+  14:           Calculate: SYS_JSON_DIALOG = RF JSON String                             PASSED  Next Instruction: 15
+  15:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.Enhanced RF Constructor
+RETURNING TO: WA.ORP - MUL PIR - Put Qty
+   2:                Call: Enhanced RF Constructor                                      PASSED  Next Instruction: 3
+   3:              Dialog: PRMT-1:OPT-4:LINE-H_OK                                       PASSED  Next Instruction: 5
+   5:             Compare: Dialog Field = ""?                                           FAILED  Next Instruction: 6
+ENTERING: WA.DBExec usp_orp_mul_verify_drop_qty
+SQL STATEMENT { DECLARE @out_sysshort NVARCHAR ( 20 ) , @out_deadlock_flag INT , @out_entered_qty INT , @out_mismatch_flag INT EXEC [dbo].[usp_orp_mul_verify_drop_qty] /*Standard Variables*/ @out_sysshort = @out_sysshort OUTPUT , @out_deadlock_flag = @out_deadlock_flag OUTPUT , @in_employee_id = 'HQLLARSO' , @in_device_id = 'WT_36' , @in_wh_id = 'DE' , @in_fork_id = 'HQLLARSO' /*Specific Variables*/ , @in_dialog_field = '60' , @in_pir_qty = 60 , @out_entered_qty = @out_entered_qty OUTPUT , @out_mismatch_flag = @out_mismatch_flag OUTPUT SELECT @out_sysshort , @out_deadlock_flag , @out_entered_qty , @out_mismatch_flag}
+----  0 60 0
+-------- ( 1 row affected )
+   1:            Database: Exec usp_orp_mul_verify_drop_qty                             PASSED  Next Instruction: 2
+   2:             Compare: Deadlock Flag = 1?                                           FAILED  Next Instruction: 4
+   4:             Compare: SYS_SHORTMSG = ""?                                           PASSED  Next Instruction: 5
+   5:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.DBExec usp_orp_mul_verify_drop_qty
+RETURNING TO: WA.ORP - MUL PIR - Put Qty
+   6:                Call: DBExec usp_orp_mul_verify_drop_qty                           PASSED  Next Instruction: 7
+   7:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.ORP - MUL PIR - Put Qty
+RETURNING TO: WA._OPCO Replen - ORP
+  96:                Call: ORP - MUL PIR - Put Qty                                      PASSED  Next Instruction: 97
+  97:             Compare: FLAG Mul PIR Mismatch = 1?                                   FAILED  Next Instruction: 100
+ENTERING: WA.ORP - MUL PIR Merge
+   2:           Calculate: FLAG PIR MERGE = 0                                           PASSED  Next Instruction: 3
+   3:           Calculate: PIR Merge HU ID = ""                                         PASSED  Next Instruction: 4
+   4:           Calculate: PIR Merge Heavy HU ID = ""                                   PASSED  Next Instruction: 6
+ENTERING: WA.DBExec usp_orp_mul_pir_merge_check
+SQL STATEMENT { DECLARE @out_sysshort NVARCHAR ( 20 ) , @out_deadlock_flag INT , @out_pir_merge_flag INT , @out_pir_merge_hu_id NVARCHAR ( 22 ) , @out_pir_merge_heavy_hu_id NVARCHAR ( 22 ) EXEC [dbo].[usp_orp_mul_pir_merge_check] @out_sysshort = @out_sysshort OUTPUT , @out_deadlock_flag = @out_deadlock_flag OUTPUT , @in_employee_id = 'HQLLARSO' , @in_device_id = 'WT_36' , @in_wh_id = 'DE' , @in_fork_id = 'HQLLARSO' , @in_hu_id = 'PIRPUT024' , @out_pir_merge_flag = @out_pir_merge_flag OUTPUT , @out_pir_merge_hu_id = @out_pir_merge_hu_id OUTPUT , @out_pir_merge_heavy_hu_id = @out_pir_merge_heavy_hu_id OUTPUT SELECT @out_sysshort , @out_deadlock_flag , @out_pir_merge_flag , @out_pir_merge_hu_id , @out_pir_merge_heavy_hu_id}
+----  0 0
+-------- ( 1 row affected )
+   1:            Database: Exec usp_orp_mul_pir_merge_check                             PASSED  Next Instruction: 2
+   2:             Compare: Deadlock Flag = 1?                                           FAILED  Next Instruction: 4
+   4:             Compare: SYS_SHORTMSG = ""?                                           PASSED  Next Instruction: 5
+   5:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.DBExec usp_orp_mul_pir_merge_check
+RETURNING TO: WA.ORP - MUL PIR Merge
+   6:                Call: DBExec usp_orp_mul_pir_merge_check                           PASSED  Next Instruction: 7
+   7:             Compare: FLAG PIR MERGE = 1?                                          FAILED  Next Instruction: 14
+  14:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.ORP - MUL PIR Merge
+RETURNING TO: WA._OPCO Replen - ORP
+ 100:                Call: ORP - MUL PIR Merge                                          PASSED  Next Instruction: 102
+ 102:             Compare: FLAG First Last Multi PIR = 2?                               FAILED  Next Instruction: 6
+ENTERING: WA.DBExec usp_orp_find_replen
+SQL STATEMENT { DECLARE @out_sysshort NVARCHAR ( 20 ) , @out_deadlock_flag INT , @out_pick_id INT , @out_location NVARCHAR ( 50 ) , @out_sugg_lpn NVARCHAR ( 22 ) , @out_item_number NVARCHAR ( 30 ) , @out_item_desc NVARCHAR ( 60 ) , @out_expiration NVARCHAR ( 10 ) , @out_work_found_flag INT , @out_empty_fork_flag INT , @out_priority NVARCHAR ( 3 ) , @out_work_type NVARCHAR ( 2 ) , @out_put_loc_disp NVARCHAR ( 75 ) , @out_multi_pir_flag INT , @out_first_last_multi_pir_flag INT EXEC [dbo].[usp_orp_find_replen] /*Standard Variables*/ @out_sysshort = @out_sysshort OUTPUT , @out_deadlock_flag = @out_deadlock_flag OUTPUT , @in_employee_id = 'HQLLARSO' , @in_device_id = 'WT_36' , @in_wh_id = 'DE' , @in_fork_id = 'HQLLARSO' /*Specific Variables*/ , @in_zone = 'ALL' , @in_work_type = '47' , @out_pick_id = @out_pick_id OUTPUT , @out_location = @out_location OUTPUT , @out_sugg_lpn = @out_sugg_lpn OUTPUT , @out_item_number = @out_item_number OUTPUT , @out_item_desc = @out_item_desc OUTPUT , @out_expiration = @out_expiration OUTPUT , @out_work_found_flag = @out_work_found_flag OUTPUT , @out_empty_fork_flag = @out_empty_fork_flag OUTPUT , @out_priority = @out_priority OUTPUT , @out_work_type = @out_work_type OUTPUT , @out_put_loc_disp = @out_put_loc_disp OUTPUT , @out_multi_pir_flag = @out_multi_pir_flag OUTPUT , @out_first_last_multi_pir_flag = @out_first_last_multi_pir_flag OUTPUT SELECT @out_sysshort , @out_deadlock_flag , @out_pick_id , @out_location , @out_sugg_lpn , @out_item_number , @out_item_desc , @out_expiration , @out_work_found_flag , @out_empty_fork_flag , @out_priority , @out_work_type , @out_put_loc_disp , @out_multi_pir_flag , @out_first_last_multi_pir_flag}
+----  0 43706943 DD02A7 PIRTST410 KEL31732 Pop-Tart Frosted Strawberry 123024 1  99 47 Pick in Reserve 1 0
+-------- ( 1 row affected )
+   1:            Database: Exec usp_orp_find_replen                                     PASSED  Next Instruction: 2
+   2:             Compare: Deadlock Flag = 1?                                           FAILED  Next Instruction: 4
+   4:             Compare: SYS_SHORTMSG = ""?                                           PASSED  Next Instruction: 5
+   5:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.DBExec usp_orp_find_replen
+RETURNING TO: WA._OPCO Replen - ORP
+   6:                Call: DBExec usp_orp_find_replen                                   PASSED  Next Instruction: 8
+   8:             Compare: FLAG Work Found = 1?                                         PASSED  Next Instruction: 14
+ENTERING: WA.ORP - Scan LPN
+SQL STATEMENT { SELECT COUNT ( 1 ) FROM t_stored_item WHERE location_id = 'HQLLARSO' AND wh_id = 'DE'}
+---- 1
+-------- ( 1 row affected )
+   1:            Database: Count STO w/Fork ID                                          PASSED  Next Instruction: 2
+   2:             Compare: DBRecCount > 0?                                              PASSED  Next Instruction: 3
+   3:             Compare: FLAG Multi PIR = 1?                                          PASSED  Next Instruction: 4
+   4:           Calculate: ScrTxt: ORP - Mul PIR Scan LPN                               PASSED  Next Instruction: 9
+ENTERING: WA.Enhanced RF Constructor
+   2:           Calculate: RF JSON String = ""                                          PASSED  Next Instruction: 3
+   3:           Calculate: SYS_JSON_DIALOG = ""                                         PASSED  Next Instruction: 4
+   4:           Calculate: RF JSON List String = ""                                     PASSED  Next Instruction: 6
+   6:           Calculate: RF Mask Character = "*"                                      PASSED  Next Instruction: 8
+ENTERING: WA.RF JSON Build LP Contents
+   1:             Compare: Dialog Type = Dialog Type List NoChoice?                     FAILED  Next Instruction: 23
+  23:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.RF JSON Build LP Contents
+RETURNING TO: WA.Enhanced RF Constructor
+   8:                Call: RF JSON Build LP Contents                                    PASSED  Next Instruction: 10
+ENTERING: WA.RF JSON Build List
+   2:           Calculate: Local Dialogs = Dialogs                                      PASSED  Next Instruction: 3
+   3:           Calculate: Local List Row = List Row                                    PASSED  Next Instruction: 4
+   4:           Calculate: Local Max Choices = Max Choices                              PASSED  Next Instruction: 6
+   6:             Compare: Dialog Type = Dialog Type Prompt?                            PASSED  Next Instruction: 9
+   9:                List: Dialog - Clear List                                          PASSED  Next Instruction: 28
+  28:                List: MNU - Row Count                                              PASSED  Next Instruction: 29
+  29:             Compare: List Row Count > 0?                                          FAILED  Next Instruction: 41
+  41:           Calculate: List Row = Local List Row                                    PASSED  Next Instruction: 42
+  42:           Calculate: Max Choices = Local Max Choices                              PASSED  Next Instruction: 43
+  43:           Calculate: Dialogs = Local Dialogs                                      PASSED  Next Instruction: 44
+  44:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.RF JSON Build List
+RETURNING TO: WA.Enhanced RF Constructor
+  10:                Call: RF JSON Build List                                           PASSED  Next Instruction: 12
+ENTERING: WA.DB!Exec SF Build RF JSON String
+SQL STATEMENT { SELECT dbo.usf_build_json_string ( NULL , 'KEL31732 (Pop-Tart Frosted Strawberry)' , 'Loc: DD02A7 Pri: 99' , 'LPN: PIRTST410' , 'Pick in Reserve' , NULL , NULL , NULL , NULL , 'Replenishment' , ' F6:Mss F9:Skip' , NULL , 'LPN' , 'FALSE' , '*' , 'PROMPT' )}
+---- "heading":"Replenishment","content":{"lines":["KEL31732 (Pop-Tart Frosted Strawberry)","Loc: DD02A7 Pri: 99","LPN: PIRTST410","Pick in Reserve"]},"options": [ { "value": "F6", "text": "Mss" }, { "value": "F9", "text": "Skip" } ],"prompt":{"default":"","display_value":"LPN","masked":{"on":"FALSE","char":"*"}}
+-------- ( 1 row affected )
+   1:            Database: Exec SF Build RF JSON String                                 PASSED  Next Instruction: 3
+   3:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.DB!Exec SF Build RF JSON String
+RETURNING TO: WA.Enhanced RF Constructor
+  12:                Call: DB!Exec SF Build RF JSON String                              PASSED  Next Instruction: 14
+  14:           Calculate: SYS_JSON_DIALOG = RF JSON String                             PASSED  Next Instruction: 15
+  15:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.Enhanced RF Constructor
+RETURNING TO: WA.ORP - Scan LPN
+   9:                Call: Enhanced RF Constructor                                      PASSED  Next Instruction: 10
+  10:              Dialog: PRMT-1:OPT-12HH3-H                                           PASSED  Next Instruction: 17
+  17:             Compare: Dialog Field = ""?                                           FAILED  Next Instruction: 28
+ENTERING: WA.DBExec usp_orp_verify_pull_lpn
+SQL STATEMENT { DECLARE @out_sysshort NVARCHAR ( 20 ) , @out_deadlock_flag INT , @out_flag_drop INT , @out_lpn NVARCHAR ( 44 ) , @out_single_rp_flag INT , @out_multi_pir_ovg_flag INT , @out_pir_keep_qty NVARCHAR ( 20 ) EXEC [dbo].[usp_orp_verify_pull_lpn] /*Standard Variables*/ @out_sysshort = @out_sysshort OUTPUT , @out_deadlock_flag = @out_deadlock_flag OUTPUT , @in_employee_id = 'HQLLARSO' , @in_device_id = 'WT_36' , @in_wh_id = 'DE' , @in_fork_id = 'HQLLARSO' /*Specific Variables*/ , @in_dialog_field = 'PIRTST410' , @in_location_id = 'DD02A7' , @in_sugg_lpn = 'PIRTST410' , @in_item_number = 'KEL31732' , @in_expiration = '123024' , @in_pick_id = '43706943' , @in_flag_drop = 1 , @out_flag_drop = @out_flag_drop OUTPUT , @out_lpn = @out_lpn OUTPUT , @out_single_rp_flag = @out_single_rp_flag OUTPUT , @out_multi_pir_ovg_flag = @out_multi_pir_ovg_flag OUTPUT , @out_pir_keep_qty = @out_pir_keep_qty OUTPUT SELECT @out_sysshort , @out_deadlock_flag , @out_flag_drop , @out_lpn , @out_single_rp_flag , @out_multi_pir_ovg_flag , @out_pir_keep_qty}
+----  0 1 PIRTST410 1 0 60
+-------- ( 1 row affected )
+   1:            Database: Exec usp_orp_verify_pull_lpn                                 PASSED  Next Instruction: 2
+   2:             Compare: Deadlock Flag = 1?                                           FAILED  Next Instruction: 4
+   4:             Compare: SYS_SHORTMSG = ""?                                           PASSED  Next Instruction: 5
+   5:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.DBExec usp_orp_verify_pull_lpn
+RETURNING TO: WA.ORP - Scan LPN
+  28:                Call: DBExec usp_orp_verify_pull_lpn                               PASSED  Next Instruction: 29
+  29:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.ORP - Scan LPN
+RETURNING TO: WA._OPCO Replen - ORP
+  14:                Call: ORP - Scan LPN                                               PASSED  Next Instruction: 15
+  15:             Compare: FLAG Multi PIR = 1?                                          PASSED  Next Instruction: 16
+  16:             Compare: FLAG Multi PIR Ovg = 1?                                      FAILED  Next Instruction: 96
+ENTERING: WA.ORP - MUL PIR - Put Qty
+   1:           Calculate: ScrTxt: ORP - MUL PIR Put Qty                                PASSED  Next Instruction: 2
+ENTERING: WA.Enhanced RF Constructor
+   2:           Calculate: RF JSON String = ""                                          PASSED  Next Instruction: 3
+   3:           Calculate: SYS_JSON_DIALOG = ""                                         PASSED  Next Instruction: 4
+   4:           Calculate: RF JSON List String = ""                                     PASSED  Next Instruction: 6
+   6:           Calculate: RF Mask Character = "*"                                      PASSED  Next Instruction: 8
+ENTERING: WA.RF JSON Build LP Contents
+   1:             Compare: Dialog Type = Dialog Type List NoChoice?                     FAILED  Next Instruction: 23
+  23:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.RF JSON Build LP Contents
+RETURNING TO: WA.Enhanced RF Constructor
+   8:                Call: RF JSON Build LP Contents                                    PASSED  Next Instruction: 10
+ENTERING: WA.RF JSON Build List
+   2:           Calculate: Local Dialogs = Dialogs                                      PASSED  Next Instruction: 3
+   3:           Calculate: Local List Row = List Row                                    PASSED  Next Instruction: 4
+   4:           Calculate: Local Max Choices = Max Choices                              PASSED  Next Instruction: 6
+   6:             Compare: Dialog Type = Dialog Type Prompt?                            PASSED  Next Instruction: 9
+   9:                List: Dialog - Clear List                                          PASSED  Next Instruction: 28
+  28:                List: MNU - Row Count                                              PASSED  Next Instruction: 29
+  29:             Compare: List Row Count > 0?                                          FAILED  Next Instruction: 41
+  41:           Calculate: List Row = Local List Row                                    PASSED  Next Instruction: 42
+  42:           Calculate: Max Choices = Local Max Choices                              PASSED  Next Instruction: 43
+  43:           Calculate: Dialogs = Local Dialogs                                      PASSED  Next Instruction: 44
+  44:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.RF JSON Build List
+RETURNING TO: WA.Enhanced RF Constructor
+  10:                Call: RF JSON Build List                                           PASSED  Next Instruction: 12
+ENTERING: WA.DB!Exec SF Build RF JSON String
+SQL STATEMENT { SELECT dbo.usf_build_json_string ( NULL , NULL , 'LPN: PIRTST410' , 'LPN Qty: 60' , 'Qty Needed: 60' , NULL , NULL , NULL , NULL , 'Replenishment' , NULL , NULL , 'QUANTITY' , 'FALSE' , '*' , 'PROMPT' )}
+---- "heading":"Replenishment","content":{"lines":["LPN: PIRTST410","LPN Qty: 60","Qty Needed: 60"]},"prompt":{"default":"","display_value":"QUANTITY","masked":{"on":"FALSE","char":"*"}}
+-------- ( 1 row affected )
+   1:            Database: Exec SF Build RF JSON String                                 PASSED  Next Instruction: 3
+   3:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.DB!Exec SF Build RF JSON String
+RETURNING TO: WA.Enhanced RF Constructor
+  12:                Call: DB!Exec SF Build RF JSON String                              PASSED  Next Instruction: 14
+  14:           Calculate: SYS_JSON_DIALOG = RF JSON String                             PASSED  Next Instruction: 15
+  15:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.Enhanced RF Constructor
+RETURNING TO: WA.ORP - MUL PIR - Put Qty
+   2:                Call: Enhanced RF Constructor                                      PASSED  Next Instruction: 3
+   3:              Dialog: PRMT-1:OPT-4:LINE-H_OK                                       PASSED  Next Instruction: 5
+   5:             Compare: Dialog Field = ""?                                           FAILED  Next Instruction: 6
+ENTERING: WA.DBExec usp_orp_mul_verify_drop_qty
+SQL STATEMENT { DECLARE @out_sysshort NVARCHAR ( 20 ) , @out_deadlock_flag INT , @out_entered_qty INT , @out_mismatch_flag INT EXEC [dbo].[usp_orp_mul_verify_drop_qty] /*Standard Variables*/ @out_sysshort = @out_sysshort OUTPUT , @out_deadlock_flag = @out_deadlock_flag OUTPUT , @in_employee_id = 'HQLLARSO' , @in_device_id = 'WT_36' , @in_wh_id = 'DE' , @in_fork_id = 'HQLLARSO' /*Specific Variables*/ , @in_dialog_field = '60' , @in_pir_qty = 60 , @out_entered_qty = @out_entered_qty OUTPUT , @out_mismatch_flag = @out_mismatch_flag OUTPUT SELECT @out_sysshort , @out_deadlock_flag , @out_entered_qty , @out_mismatch_flag}
+----  0 60 0
+-------- ( 1 row affected )
+   1:            Database: Exec usp_orp_mul_verify_drop_qty                             PASSED  Next Instruction: 2
+   2:             Compare: Deadlock Flag = 1?                                           FAILED  Next Instruction: 4
+   4:             Compare: SYS_SHORTMSG = ""?                                           PASSED  Next Instruction: 5
+   5:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.DBExec usp_orp_mul_verify_drop_qty
+RETURNING TO: WA.ORP - MUL PIR - Put Qty
+   6:                Call: DBExec usp_orp_mul_verify_drop_qty                           PASSED  Next Instruction: 7
+   7:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.ORP - MUL PIR - Put Qty
+RETURNING TO: WA._OPCO Replen - ORP
+  96:                Call: ORP - MUL PIR - Put Qty                                      PASSED  Next Instruction: 97
+  97:             Compare: FLAG Mul PIR Mismatch = 1?                                   FAILED  Next Instruction: 100
+ENTERING: WA.ORP - MUL PIR Merge
+   2:           Calculate: FLAG PIR MERGE = 0                                           PASSED  Next Instruction: 3
+   3:           Calculate: PIR Merge HU ID = ""                                         PASSED  Next Instruction: 4
+   4:           Calculate: PIR Merge Heavy HU ID = ""                                   PASSED  Next Instruction: 6
+ENTERING: WA.DBExec usp_orp_mul_pir_merge_check
+SQL STATEMENT { DECLARE @out_sysshort NVARCHAR ( 20 ) , @out_deadlock_flag INT , @out_pir_merge_flag INT , @out_pir_merge_hu_id NVARCHAR ( 22 ) , @out_pir_merge_heavy_hu_id NVARCHAR ( 22 ) EXEC [dbo].[usp_orp_mul_pir_merge_check] @out_sysshort = @out_sysshort OUTPUT , @out_deadlock_flag = @out_deadlock_flag OUTPUT , @in_employee_id = 'HQLLARSO' , @in_device_id = 'WT_36' , @in_wh_id = 'DE' , @in_fork_id = 'HQLLARSO' , @in_hu_id = 'PIRTST410' , @out_pir_merge_flag = @out_pir_merge_flag OUTPUT , @out_pir_merge_hu_id = @out_pir_merge_hu_id OUTPUT , @out_pir_merge_heavy_hu_id = @out_pir_merge_heavy_hu_id OUTPUT SELECT @out_sysshort , @out_deadlock_flag , @out_pir_merge_flag , @out_pir_merge_hu_id , @out_pir_merge_heavy_hu_id}
+----  0 1 PIRPUT024 PIRTST410
+-------- ( 1 row affected )
+   1:            Database: Exec usp_orp_mul_pir_merge_check                             PASSED  Next Instruction: 2
+   2:             Compare: Deadlock Flag = 1?                                           FAILED  Next Instruction: 4
+   4:             Compare: SYS_SHORTMSG = ""?                                           PASSED  Next Instruction: 5
+   5:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.DBExec usp_orp_mul_pir_merge_check
+RETURNING TO: WA.ORP - MUL PIR Merge
+   6:                Call: DBExec usp_orp_mul_pir_merge_check                           PASSED  Next Instruction: 7
+   7:             Compare: FLAG PIR MERGE = 1?                                          PASSED  Next Instruction: 9
+   9:           Calculate: ScrTxt: ORP - PIR Merge                                      PASSED  Next Instruction: 10
+ENTERING: WA.Enhanced RF Constructor
+   2:           Calculate: RF JSON String = ""                                          PASSED  Next Instruction: 3
+   3:           Calculate: SYS_JSON_DIALOG = ""                                         PASSED  Next Instruction: 4
+   4:           Calculate: RF JSON List String = ""                                     PASSED  Next Instruction: 6
+   6:           Calculate: RF Mask Character = "*"                                      PASSED  Next Instruction: 8
+ENTERING: WA.RF JSON Build LP Contents
+   1:             Compare: Dialog Type = Dialog Type List NoChoice?                     FAILED  Next Instruction: 23
+  23:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.RF JSON Build LP Contents
+RETURNING TO: WA.Enhanced RF Constructor
+   8:                Call: RF JSON Build LP Contents                                    PASSED  Next Instruction: 10
+ENTERING: WA.RF JSON Build List
+   2:           Calculate: Local Dialogs = Dialogs                                      PASSED  Next Instruction: 3
+   3:           Calculate: Local List Row = List Row                                    PASSED  Next Instruction: 4
+   4:           Calculate: Local Max Choices = Max Choices                              PASSED  Next Instruction: 6
+   6:             Compare: Dialog Type = Dialog Type Prompt?                            PASSED  Next Instruction: 9
+   9:                List: Dialog - Clear List                                          PASSED  Next Instruction: 28
+  28:                List: MNU - Row Count                                              PASSED  Next Instruction: 29
+  29:             Compare: List Row Count > 0?                                          FAILED  Next Instruction: 41
+  41:           Calculate: List Row = Local List Row                                    PASSED  Next Instruction: 42
+  42:           Calculate: Max Choices = Local Max Choices                              PASSED  Next Instruction: 43
+  43:           Calculate: Dialogs = Local Dialogs                                      PASSED  Next Instruction: 44
+  44:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.RF JSON Build List
+RETURNING TO: WA.Enhanced RF Constructor
+  10:                Call: RF JSON Build List                                           PASSED  Next Instruction: 12
+ENTERING: WA.DB!Exec SF Build RF JSON String
+SQL STATEMENT { SELECT dbo.usf_build_json_string ( NULL , NULL , 'Loc: BULK001' , 'LPN: PIRTST410' , 'Combo LPN:PIRPUT024' , NULL , NULL , NULL , NULL , 'Replenishment' , NULL , 'PIRTST410' , 'BOTTOM LPN' , 'FALSE' , '*' , 'PROMPT' )}
+---- "heading":"Replenishment","content":{"lines":["Loc: BULK001","LPN: PIRTST410","Combo LPN:PIRPUT024"]},"prompt":{"default":"PIRTST410","display_value":"BOTTOM LPN","masked":{"on":"FALSE","char":"*"}}
+-------- ( 1 row affected )
+   1:            Database: Exec SF Build RF JSON String                                 PASSED  Next Instruction: 3
+   3:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.DB!Exec SF Build RF JSON String
+RETURNING TO: WA.Enhanced RF Constructor
+  12:                Call: DB!Exec SF Build RF JSON String                              PASSED  Next Instruction: 14
+  14:           Calculate: SYS_JSON_DIALOG = RF JSON String                             PASSED  Next Instruction: 15
+  15:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.Enhanced RF Constructor
+RETURNING TO: WA.ORP - MUL PIR Merge
+  10:                Call: Enhanced RF Constructor                                      PASSED  Next Instruction: 11
+  11:              Dialog: PRMT-1:OPT-3:LINE-N                                          PASSED  Next Instruction: 12
+  12:             Compare: Dialog Field = ""?                                           FAILED  Next Instruction: 13
+ENTERING: WA.DBExec usp_orp_mul_pir_merge
+SQL STATEMENT { DECLARE @out_sysshort NVARCHAR ( 20 ) , @out_deadlock_flag INT , @out_merged_lpn NVARCHAR ( 22 ) EXEC [dbo].[usp_orp_mul_pir_merge] @out_sysshort = @out_sysshort OUTPUT , @out_deadlock_flag = @out_deadlock_flag OUTPUT , @in_employee_id = 'HQLLARSO' , @in_device_id = 'WT_36' , @in_wh_id = 'DE' , @in_fork_id = 'HQLLARSO' , @in_hu_id = 'PIRTST410' , @in_pir_merge_hu_id = 'PIRPUT024' , @in_dialog_field = 'PIRPUT024' , @out_merged_lpn = @out_merged_lpn OUTPUT SELECT @out_sysshort , @out_deadlock_flag , @out_merged_lpn}
+----  0 PIRPUT024
+-------- ( 1 row affected )
+   1:            Database: Exec usp_orp_mul_pir_merge                                   PASSED  Next Instruction: 2
+   2:             Compare: Deadlock Flag = 1?                                           FAILED  Next Instruction: 4
+   4:             Compare: SYS_SHORTMSG = ""?                                           PASSED  Next Instruction: 5
+   5:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.DBExec usp_orp_mul_pir_merge
+RETURNING TO: WA.ORP - MUL PIR Merge
+  13:                Call: DBExec usp_orp_mul_pir_merge                                 PASSED  Next Instruction: 14
+  14:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.ORP - MUL PIR Merge
+RETURNING TO: WA._OPCO Replen - ORP
+ 100:                Call: ORP - MUL PIR Merge                                          PASSED  Next Instruction: 102
+ 102:             Compare: FLAG First Last Multi PIR = 2?                               FAILED  Next Instruction: 6
+ENTERING: WA.DBExec usp_orp_find_replen
+SQL STATEMENT { DECLARE @out_sysshort NVARCHAR ( 20 ) , @out_deadlock_flag INT , @out_pick_id INT , @out_location NVARCHAR ( 50 ) , @out_sugg_lpn NVARCHAR ( 22 ) , @out_item_number NVARCHAR ( 30 ) , @out_item_desc NVARCHAR ( 60 ) , @out_expiration NVARCHAR ( 10 ) , @out_work_found_flag INT , @out_empty_fork_flag INT , @out_priority NVARCHAR ( 3 ) , @out_work_type NVARCHAR ( 2 ) , @out_put_loc_disp NVARCHAR ( 75 ) , @out_multi_pir_flag INT , @out_first_last_multi_pir_flag INT EXEC [dbo].[usp_orp_find_replen] /*Standard Variables*/ @out_sysshort = @out_sysshort OUTPUT , @out_deadlock_flag = @out_deadlock_flag OUTPUT , @in_employee_id = 'HQLLARSO' , @in_device_id = 'WT_36' , @in_wh_id = 'DE' , @in_fork_id = 'HQLLARSO' /*Specific Variables*/ , @in_zone = 'ALL' , @in_work_type = '47' , @out_pick_id = @out_pick_id OUTPUT , @out_location = @out_location OUTPUT , @out_sugg_lpn = @out_sugg_lpn OUTPUT , @out_item_number = @out_item_number OUTPUT , @out_item_desc = @out_item_desc OUTPUT , @out_expiration = @out_expiration OUTPUT , @out_work_found_flag = @out_work_found_flag OUTPUT , @out_empty_fork_flag = @out_empty_fork_flag OUTPUT , @out_priority = @out_priority OUTPUT , @out_work_type = @out_work_type OUTPUT , @out_put_loc_disp = @out_put_loc_disp OUTPUT , @out_multi_pir_flag = @out_multi_pir_flag OUTPUT , @out_first_last_multi_pir_flag = @out_first_last_multi_pir_flag OUTPUT SELECT @out_sysshort , @out_deadlock_flag , @out_pick_id , @out_location , @out_sugg_lpn , @out_item_number , @out_item_desc , @out_expiration , @out_work_found_flag , @out_empty_fork_flag , @out_priority , @out_work_type , @out_put_loc_disp , @out_multi_pir_flag , @out_first_last_multi_pir_flag}
+----  0 43706944 DD02A7 SPLT031 KEL31732 Pop-Tart Frosted Strawberry 123024 1  99 47 Pick in Reserve 1 0
+-------- ( 1 row affected )
+   1:            Database: Exec usp_orp_find_replen                                     PASSED  Next Instruction: 2
+   2:             Compare: Deadlock Flag = 1?                                           FAILED  Next Instruction: 4
+   4:             Compare: SYS_SHORTMSG = ""?                                           PASSED  Next Instruction: 5
+   5:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.DBExec usp_orp_find_replen
+RETURNING TO: WA._OPCO Replen - ORP
+   6:                Call: DBExec usp_orp_find_replen                                   PASSED  Next Instruction: 8
+   8:             Compare: FLAG Work Found = 1?                                         PASSED  Next Instruction: 14
+ENTERING: WA.ORP - Scan LPN
+SQL STATEMENT { SELECT COUNT ( 1 ) FROM t_stored_item WHERE location_id = 'HQLLARSO' AND wh_id = 'DE'}
+---- 2
+-------- ( 1 row affected )
+   1:            Database: Count STO w/Fork ID                                          PASSED  Next Instruction: 2
+   2:             Compare: DBRecCount > 0?                                              PASSED  Next Instruction: 3
+   3:             Compare: FLAG Multi PIR = 1?                                          PASSED  Next Instruction: 4
+   4:           Calculate: ScrTxt: ORP - Mul PIR Scan LPN                               PASSED  Next Instruction: 9
+ENTERING: WA.Enhanced RF Constructor
+   2:           Calculate: RF JSON String = ""                                          PASSED  Next Instruction: 3
+   3:           Calculate: SYS_JSON_DIALOG = ""                                         PASSED  Next Instruction: 4
+   4:           Calculate: RF JSON List String = ""                                     PASSED  Next Instruction: 6
+   6:           Calculate: RF Mask Character = "*"                                      PASSED  Next Instruction: 8
+ENTERING: WA.RF JSON Build LP Contents
+   1:             Compare: Dialog Type = Dialog Type List NoChoice?                     FAILED  Next Instruction: 23
+  23:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.RF JSON Build LP Contents
+RETURNING TO: WA.Enhanced RF Constructor
+   8:                Call: RF JSON Build LP Contents                                    PASSED  Next Instruction: 10
+ENTERING: WA.RF JSON Build List
+   2:           Calculate: Local Dialogs = Dialogs                                      PASSED  Next Instruction: 3
+   3:           Calculate: Local List Row = List Row                                    PASSED  Next Instruction: 4
+   4:           Calculate: Local Max Choices = Max Choices                              PASSED  Next Instruction: 6
+   6:             Compare: Dialog Type = Dialog Type Prompt?                            PASSED  Next Instruction: 9
+   9:                List: Dialog - Clear List                                          PASSED  Next Instruction: 28
+  28:                List: MNU - Row Count                                              PASSED  Next Instruction: 29
+  29:             Compare: List Row Count > 0?                                          FAILED  Next Instruction: 41
+  41:           Calculate: List Row = Local List Row                                    PASSED  Next Instruction: 42
+  42:           Calculate: Max Choices = Local Max Choices                              PASSED  Next Instruction: 43
+  43:           Calculate: Dialogs = Local Dialogs                                      PASSED  Next Instruction: 44
+  44:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.RF JSON Build List
+RETURNING TO: WA.Enhanced RF Constructor
+  10:                Call: RF JSON Build List                                           PASSED  Next Instruction: 12
+ENTERING: WA.DB!Exec SF Build RF JSON String
+SQL STATEMENT { SELECT dbo.usf_build_json_string ( NULL , 'KEL31732 (Pop-Tart Frosted Strawberry)' , 'Loc: DD02A7 Pri: 99' , 'LPN: SPLT031' , 'Pick in Reserve' , NULL , NULL , NULL , NULL , 'Replenishment' , ' F6:Mss F9:Skip' , NULL , 'LPN' , 'FALSE' , '*' , 'PROMPT' )}
+---- "heading":"Replenishment","content":{"lines":["KEL31732 (Pop-Tart Frosted Strawberry)","Loc: DD02A7 Pri: 99","LPN: SPLT031","Pick in Reserve"]},"options": [ { "value": "F6", "text": "Mss" }, { "value": "F9", "text": "Skip" } ],"prompt":{"default":"","display_value":"LPN","masked":{"on":"FALSE","char":"*"}}
+-------- ( 1 row affected )
+   1:            Database: Exec SF Build RF JSON String                                 PASSED  Next Instruction: 3
+   3:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.DB!Exec SF Build RF JSON String
+RETURNING TO: WA.Enhanced RF Constructor
+  12:                Call: DB!Exec SF Build RF JSON String                              PASSED  Next Instruction: 14
+  14:           Calculate: SYS_JSON_DIALOG = RF JSON String                             PASSED  Next Instruction: 15
+  15:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.Enhanced RF Constructor
+RETURNING TO: WA.ORP - Scan LPN
+   9:                Call: Enhanced RF Constructor                                      PASSED  Next Instruction: 10
+  10:              Dialog: PRMT-1:OPT-12HH3-H                                           PASSED  Next Instruction: 17
+  17:             Compare: Dialog Field = ""?                                           FAILED  Next Instruction: 28
+ENTERING: WA.DBExec usp_orp_verify_pull_lpn
+SQL STATEMENT { DECLARE @out_sysshort NVARCHAR ( 20 ) , @out_deadlock_flag INT , @out_flag_drop INT , @out_lpn NVARCHAR ( 44 ) , @out_single_rp_flag INT , @out_multi_pir_ovg_flag INT , @out_pir_keep_qty NVARCHAR ( 20 ) EXEC [dbo].[usp_orp_verify_pull_lpn] /*Standard Variables*/ @out_sysshort = @out_sysshort OUTPUT , @out_deadlock_flag = @out_deadlock_flag OUTPUT , @in_employee_id = 'HQLLARSO' , @in_device_id = 'WT_36' , @in_wh_id = 'DE' , @in_fork_id = 'HQLLARSO' /*Specific Variables*/ , @in_dialog_field = 'SPLT031' , @in_location_id = 'DD02A7' , @in_sugg_lpn = 'SPLT031' , @in_item_number = 'KEL31732' , @in_expiration = '123024' , @in_pick_id = '43706944' , @in_flag_drop = 1 , @out_flag_drop = @out_flag_drop OUTPUT , @out_lpn = @out_lpn OUTPUT , @out_single_rp_flag = @out_single_rp_flag OUTPUT , @out_multi_pir_ovg_flag = @out_multi_pir_ovg_flag OUTPUT , @out_pir_keep_qty = @out_pir_keep_qty OUTPUT SELECT @out_sysshort , @out_deadlock_flag , @out_flag_drop , @out_lpn , @out_single_rp_flag , @out_multi_pir_ovg_flag , @out_pir_keep_qty}
+----  0 1 SPLT031 1 0 60
+-------- ( 1 row affected )
+   1:            Database: Exec usp_orp_verify_pull_lpn                                 PASSED  Next Instruction: 2
+   2:             Compare: Deadlock Flag = 1?                                           FAILED  Next Instruction: 4
+   4:             Compare: SYS_SHORTMSG = ""?                                           PASSED  Next Instruction: 5
+   5:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.DBExec usp_orp_verify_pull_lpn
+RETURNING TO: WA.ORP - Scan LPN
+  28:                Call: DBExec usp_orp_verify_pull_lpn                               PASSED  Next Instruction: 29
+  29:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.ORP - Scan LPN
+RETURNING TO: WA._OPCO Replen - ORP
+  14:                Call: ORP - Scan LPN                                               PASSED  Next Instruction: 15
+  15:             Compare: FLAG Multi PIR = 1?                                          PASSED  Next Instruction: 16
+  16:             Compare: FLAG Multi PIR Ovg = 1?                                      FAILED  Next Instruction: 96
+ENTERING: WA.ORP - MUL PIR - Put Qty
+   1:           Calculate: ScrTxt: ORP - MUL PIR Put Qty                                PASSED  Next Instruction: 2
+ENTERING: WA.Enhanced RF Constructor
+   2:           Calculate: RF JSON String = ""                                          PASSED  Next Instruction: 3
+   3:           Calculate: SYS_JSON_DIALOG = ""                                         PASSED  Next Instruction: 4
+   4:           Calculate: RF JSON List String = ""                                     PASSED  Next Instruction: 6
+   6:           Calculate: RF Mask Character = "*"                                      PASSED  Next Instruction: 8
+ENTERING: WA.RF JSON Build LP Contents
+   1:             Compare: Dialog Type = Dialog Type List NoChoice?                     FAILED  Next Instruction: 23
+  23:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.RF JSON Build LP Contents
+RETURNING TO: WA.Enhanced RF Constructor
+   8:                Call: RF JSON Build LP Contents                                    PASSED  Next Instruction: 10
+ENTERING: WA.RF JSON Build List
+   2:           Calculate: Local Dialogs = Dialogs                                      PASSED  Next Instruction: 3
+   3:           Calculate: Local List Row = List Row                                    PASSED  Next Instruction: 4
+   4:           Calculate: Local Max Choices = Max Choices                              PASSED  Next Instruction: 6
+   6:             Compare: Dialog Type = Dialog Type Prompt?                            PASSED  Next Instruction: 9
+   9:                List: Dialog - Clear List                                          PASSED  Next Instruction: 28
+  28:                List: MNU - Row Count                                              PASSED  Next Instruction: 29
+  29:             Compare: List Row Count > 0?                                          FAILED  Next Instruction: 41
+  41:           Calculate: List Row = Local List Row                                    PASSED  Next Instruction: 42
+  42:           Calculate: Max Choices = Local Max Choices                              PASSED  Next Instruction: 43
+  43:           Calculate: Dialogs = Local Dialogs                                      PASSED  Next Instruction: 44
+  44:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.RF JSON Build List
+RETURNING TO: WA.Enhanced RF Constructor
+  10:                Call: RF JSON Build List                                           PASSED  Next Instruction: 12
+ENTERING: WA.DB!Exec SF Build RF JSON String
+SQL STATEMENT { SELECT dbo.usf_build_json_string ( NULL , NULL , 'LPN: SPLT031' , 'LPN Qty: 60' , 'Qty Needed: 60' , NULL , NULL , NULL , NULL , 'Replenishment' , NULL , NULL , 'QUANTITY' , 'FALSE' , '*' , 'PROMPT' )}
+---- "heading":"Replenishment","content":{"lines":["LPN: SPLT031","LPN Qty: 60","Qty Needed: 60"]},"prompt":{"default":"","display_value":"QUANTITY","masked":{"on":"FALSE","char":"*"}}
+-------- ( 1 row affected )
+   1:            Database: Exec SF Build RF JSON String                                 PASSED  Next Instruction: 3
+   3:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.DB!Exec SF Build RF JSON String
+RETURNING TO: WA.Enhanced RF Constructor
+  12:                Call: DB!Exec SF Build RF JSON String                              PASSED  Next Instruction: 14
+  14:           Calculate: SYS_JSON_DIALOG = RF JSON String                             PASSED  Next Instruction: 15
+  15:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.Enhanced RF Constructor
+RETURNING TO: WA.ORP - MUL PIR - Put Qty
+   2:                Call: Enhanced RF Constructor                                      PASSED  Next Instruction: 3
+   3:              Dialog: PRMT-1:OPT-4:LINE-H_OK                                       PASSED  Next Instruction: 5
+   5:             Compare: Dialog Field = ""?                                           FAILED  Next Instruction: 6
+ENTERING: WA.DBExec usp_orp_mul_verify_drop_qty
+SQL STATEMENT { DECLARE @out_sysshort NVARCHAR ( 20 ) , @out_deadlock_flag INT , @out_entered_qty INT , @out_mismatch_flag INT EXEC [dbo].[usp_orp_mul_verify_drop_qty] /*Standard Variables*/ @out_sysshort = @out_sysshort OUTPUT , @out_deadlock_flag = @out_deadlock_flag OUTPUT , @in_employee_id = 'HQLLARSO' , @in_device_id = 'WT_36' , @in_wh_id = 'DE' , @in_fork_id = 'HQLLARSO' /*Specific Variables*/ , @in_dialog_field = '60' , @in_pir_qty = 60 , @out_entered_qty = @out_entered_qty OUTPUT , @out_mismatch_flag = @out_mismatch_flag OUTPUT SELECT @out_sysshort , @out_deadlock_flag , @out_entered_qty , @out_mismatch_flag}
+----  0 60 0
+-------- ( 1 row affected )
+   1:            Database: Exec usp_orp_mul_verify_drop_qty                             PASSED  Next Instruction: 2
+   2:             Compare: Deadlock Flag = 1?                                           FAILED  Next Instruction: 4
+   4:             Compare: SYS_SHORTMSG = ""?                                           PASSED  Next Instruction: 5
+   5:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.DBExec usp_orp_mul_verify_drop_qty
+RETURNING TO: WA.ORP - MUL PIR - Put Qty
+   6:                Call: DBExec usp_orp_mul_verify_drop_qty                           PASSED  Next Instruction: 7
+   7:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.ORP - MUL PIR - Put Qty
+RETURNING TO: WA._OPCO Replen - ORP
+  96:                Call: ORP - MUL PIR - Put Qty                                      PASSED  Next Instruction: 97
+  97:             Compare: FLAG Mul PIR Mismatch = 1?                                   FAILED  Next Instruction: 100
+ENTERING: WA.ORP - MUL PIR Merge
+   2:           Calculate: FLAG PIR MERGE = 0                                           PASSED  Next Instruction: 3
+   3:           Calculate: PIR Merge HU ID = ""                                         PASSED  Next Instruction: 4
+   4:           Calculate: PIR Merge Heavy HU ID = ""                                   PASSED  Next Instruction: 6
+ENTERING: WA.DBExec usp_orp_mul_pir_merge_check
+SQL STATEMENT { DECLARE @out_sysshort NVARCHAR ( 20 ) , @out_deadlock_flag INT , @out_pir_merge_flag INT , @out_pir_merge_hu_id NVARCHAR ( 22 ) , @out_pir_merge_heavy_hu_id NVARCHAR ( 22 ) EXEC [dbo].[usp_orp_mul_pir_merge_check] @out_sysshort = @out_sysshort OUTPUT , @out_deadlock_flag = @out_deadlock_flag OUTPUT , @in_employee_id = 'HQLLARSO' , @in_device_id = 'WT_36' , @in_wh_id = 'DE' , @in_fork_id = 'HQLLARSO' , @in_hu_id = 'SPLT031' , @out_pir_merge_flag = @out_pir_merge_flag OUTPUT , @out_pir_merge_hu_id = @out_pir_merge_hu_id OUTPUT , @out_pir_merge_heavy_hu_id = @out_pir_merge_heavy_hu_id OUTPUT SELECT @out_sysshort , @out_deadlock_flag , @out_pir_merge_flag , @out_pir_merge_hu_id , @out_pir_merge_heavy_hu_id}
+----  0 1 PIRPUT024 PIRPUT024
+-------- ( 1 row affected )
+   1:            Database: Exec usp_orp_mul_pir_merge_check                             PASSED  Next Instruction: 2
+   2:             Compare: Deadlock Flag = 1?                                           FAILED  Next Instruction: 4
+   4:             Compare: SYS_SHORTMSG = ""?                                           PASSED  Next Instruction: 5
+   5:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.DBExec usp_orp_mul_pir_merge_check
+RETURNING TO: WA.ORP - MUL PIR Merge
+   6:                Call: DBExec usp_orp_mul_pir_merge_check                           PASSED  Next Instruction: 7
+   7:             Compare: FLAG PIR MERGE = 1?                                          PASSED  Next Instruction: 9
+   9:           Calculate: ScrTxt: ORP - PIR Merge                                      PASSED  Next Instruction: 10
+ENTERING: WA.Enhanced RF Constructor
+   2:           Calculate: RF JSON String = ""                                          PASSED  Next Instruction: 3
+   3:           Calculate: SYS_JSON_DIALOG = ""                                         PASSED  Next Instruction: 4
+   4:           Calculate: RF JSON List String = ""                                     PASSED  Next Instruction: 6
+   6:           Calculate: RF Mask Character = "*"                                      PASSED  Next Instruction: 8
+ENTERING: WA.RF JSON Build LP Contents
+   1:             Compare: Dialog Type = Dialog Type List NoChoice?                     FAILED  Next Instruction: 23
+  23:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.RF JSON Build LP Contents
+RETURNING TO: WA.Enhanced RF Constructor
+   8:                Call: RF JSON Build LP Contents                                    PASSED  Next Instruction: 10
+ENTERING: WA.RF JSON Build List
+   2:           Calculate: Local Dialogs = Dialogs                                      PASSED  Next Instruction: 3
+   3:           Calculate: Local List Row = List Row                                    PASSED  Next Instruction: 4
+   4:           Calculate: Local Max Choices = Max Choices                              PASSED  Next Instruction: 6
+   6:             Compare: Dialog Type = Dialog Type Prompt?                            PASSED  Next Instruction: 9
+   9:                List: Dialog - Clear List                                          PASSED  Next Instruction: 28
+  28:                List: MNU - Row Count                                              PASSED  Next Instruction: 29
+  29:             Compare: List Row Count > 0?                                          FAILED  Next Instruction: 41
+  41:           Calculate: List Row = Local List Row                                    PASSED  Next Instruction: 42
+  42:           Calculate: Max Choices = Local Max Choices                              PASSED  Next Instruction: 43
+  43:           Calculate: Dialogs = Local Dialogs                                      PASSED  Next Instruction: 44
+  44:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.RF JSON Build List
+RETURNING TO: WA.Enhanced RF Constructor
+  10:                Call: RF JSON Build List                                           PASSED  Next Instruction: 12
+ENTERING: WA.DB!Exec SF Build RF JSON String
+SQL STATEMENT { SELECT dbo.usf_build_json_string ( NULL , NULL , 'Loc: BULK001' , 'LPN: SPLT031' , 'Combo LPN:PIRPUT024' , NULL , NULL , NULL , NULL , 'Replenishment' , NULL , 'PIRPUT024' , 'BOTTOM LPN' , 'FALSE' , '*' , 'PROMPT' )}
+---- "heading":"Replenishment","content":{"lines":["Loc: BULK001","LPN: SPLT031","Combo LPN:PIRPUT024"]},"prompt":{"default":"PIRPUT024","display_value":"BOTTOM LPN","masked":{"on":"FALSE","char":"*"}}
+-------- ( 1 row affected )
+   1:            Database: Exec SF Build RF JSON String                                 PASSED  Next Instruction: 3
+   3:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.DB!Exec SF Build RF JSON String
+RETURNING TO: WA.Enhanced RF Constructor
+  12:                Call: DB!Exec SF Build RF JSON String                              PASSED  Next Instruction: 14
+  14:           Calculate: SYS_JSON_DIALOG = RF JSON String                             PASSED  Next Instruction: 15
+  15:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.Enhanced RF Constructor
+RETURNING TO: WA.ORP - MUL PIR Merge
+  10:                Call: Enhanced RF Constructor                                      PASSED  Next Instruction: 11
+  11:              Dialog: PRMT-1:OPT-3:LINE-N                                          PASSED  Next Instruction: 12
+  12:             Compare: Dialog Field = ""?                                           FAILED  Next Instruction: 13
+ENTERING: WA.DBExec usp_orp_mul_pir_merge
+SQL STATEMENT { DECLARE @out_sysshort NVARCHAR ( 20 ) , @out_deadlock_flag INT , @out_merged_lpn NVARCHAR ( 22 ) EXEC [dbo].[usp_orp_mul_pir_merge] @out_sysshort = @out_sysshort OUTPUT , @out_deadlock_flag = @out_deadlock_flag OUTPUT , @in_employee_id = 'HQLLARSO' , @in_device_id = 'WT_36' , @in_wh_id = 'DE' , @in_fork_id = 'HQLLARSO' , @in_hu_id = 'SPLT031' , @in_pir_merge_hu_id = 'PIRPUT024' , @in_dialog_field = 'PIRPUT024' , @out_merged_lpn = @out_merged_lpn OUTPUT SELECT @out_sysshort , @out_deadlock_flag , @out_merged_lpn}
+----  0 PIRPUT024
+-------- ( 1 row affected )
+   1:            Database: Exec usp_orp_mul_pir_merge                                   PASSED  Next Instruction: 2
+   2:             Compare: Deadlock Flag = 1?                                           FAILED  Next Instruction: 4
+   4:             Compare: SYS_SHORTMSG = ""?                                           PASSED  Next Instruction: 5
+   5:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.DBExec usp_orp_mul_pir_merge
+RETURNING TO: WA.ORP - MUL PIR Merge
+  13:                Call: DBExec usp_orp_mul_pir_merge                                 PASSED  Next Instruction: 14
+  14:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.ORP - MUL PIR Merge
+RETURNING TO: WA._OPCO Replen - ORP
+ 100:                Call: ORP - MUL PIR Merge                                          PASSED  Next Instruction: 102
+ 102:             Compare: FLAG First Last Multi PIR = 2?                               FAILED  Next Instruction: 6
+ENTERING: WA.DBExec usp_orp_find_replen
+SQL STATEMENT { DECLARE @out_sysshort NVARCHAR ( 20 ) , @out_deadlock_flag INT , @out_pick_id INT , @out_location NVARCHAR ( 50 ) , @out_sugg_lpn NVARCHAR ( 22 ) , @out_item_number NVARCHAR ( 30 ) , @out_item_desc NVARCHAR ( 60 ) , @out_expiration NVARCHAR ( 10 ) , @out_work_found_flag INT , @out_empty_fork_flag INT , @out_priority NVARCHAR ( 3 ) , @out_work_type NVARCHAR ( 2 ) , @out_put_loc_disp NVARCHAR ( 75 ) , @out_multi_pir_flag INT , @out_first_last_multi_pir_flag INT EXEC [dbo].[usp_orp_find_replen] /*Standard Variables*/ @out_sysshort = @out_sysshort OUTPUT , @out_deadlock_flag = @out_deadlock_flag OUTPUT , @in_employee_id = 'HQLLARSO' , @in_device_id = 'WT_36' , @in_wh_id = 'DE' , @in_fork_id = 'HQLLARSO' /*Specific Variables*/ , @in_zone = 'ALL' , @in_work_type = '47' , @out_pick_id = @out_pick_id OUTPUT , @out_location = @out_location OUTPUT , @out_sugg_lpn = @out_sugg_lpn OUTPUT , @out_item_number = @out_item_number OUTPUT , @out_item_desc = @out_item_desc OUTPUT , @out_expiration = @out_expiration OUTPUT , @out_work_found_flag = @out_work_found_flag OUTPUT , @out_empty_fork_flag = @out_empty_fork_flag OUTPUT , @out_priority = @out_priority OUTPUT , @out_work_type = @out_work_type OUTPUT , @out_put_loc_disp = @out_put_loc_disp OUTPUT , @out_multi_pir_flag = @out_multi_pir_flag OUTPUT , @out_first_last_multi_pir_flag = @out_first_last_multi_pir_flag OUTPUT SELECT @out_sysshort , @out_deadlock_flag , @out_pick_id , @out_location , @out_sugg_lpn , @out_item_number , @out_item_desc , @out_expiration , @out_work_found_flag , @out_empty_fork_flag , @out_priority , @out_work_type , @out_put_loc_disp , @out_multi_pir_flag , @out_first_last_multi_pir_flag}
+----  0 43706941 DD02A7 SPT024 KEL31732 Pop-Tart Frosted Strawberry 123024 1  99 47 Pick in Reserve 1 2
+-------- ( 1 row affected )
+   1:            Database: Exec usp_orp_find_replen                                     PASSED  Next Instruction: 2
+   2:             Compare: Deadlock Flag = 1?                                           FAILED  Next Instruction: 4
+   4:             Compare: SYS_SHORTMSG = ""?                                           PASSED  Next Instruction: 5
+   5:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.DBExec usp_orp_find_replen
+RETURNING TO: WA._OPCO Replen - ORP
+   6:                Call: DBExec usp_orp_find_replen                                   PASSED  Next Instruction: 8
+   8:             Compare: FLAG Work Found = 1?                                         PASSED  Next Instruction: 14
+ENTERING: WA.ORP - Scan LPN
+SQL STATEMENT { SELECT COUNT ( 1 ) FROM t_stored_item WHERE location_id = 'HQLLARSO' AND wh_id = 'DE'}
+---- 3
+-------- ( 1 row affected )
+   1:            Database: Count STO w/Fork ID                                          PASSED  Next Instruction: 2
+   2:             Compare: DBRecCount > 0?                                              PASSED  Next Instruction: 3
+   3:             Compare: FLAG Multi PIR = 1?                                          PASSED  Next Instruction: 4
+   4:           Calculate: ScrTxt: ORP - Mul PIR Scan LPN                               PASSED  Next Instruction: 9
+ENTERING: WA.Enhanced RF Constructor
+   2:           Calculate: RF JSON String = ""                                          PASSED  Next Instruction: 3
+   3:           Calculate: SYS_JSON_DIALOG = ""                                         PASSED  Next Instruction: 4
+   4:           Calculate: RF JSON List String = ""                                     PASSED  Next Instruction: 6
+   6:           Calculate: RF Mask Character = "*"                                      PASSED  Next Instruction: 8
+ENTERING: WA.RF JSON Build LP Contents
+   1:             Compare: Dialog Type = Dialog Type List NoChoice?                     FAILED  Next Instruction: 23
+  23:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.RF JSON Build LP Contents
+RETURNING TO: WA.Enhanced RF Constructor
+   8:                Call: RF JSON Build LP Contents                                    PASSED  Next Instruction: 10
+ENTERING: WA.RF JSON Build List
+   2:           Calculate: Local Dialogs = Dialogs                                      PASSED  Next Instruction: 3
+   3:           Calculate: Local List Row = List Row                                    PASSED  Next Instruction: 4
+   4:           Calculate: Local Max Choices = Max Choices                              PASSED  Next Instruction: 6
+   6:             Compare: Dialog Type = Dialog Type Prompt?                            PASSED  Next Instruction: 9
+   9:                List: Dialog - Clear List                                          PASSED  Next Instruction: 28
+  28:                List: MNU - Row Count                                              PASSED  Next Instruction: 29
+  29:             Compare: List Row Count > 0?                                          FAILED  Next Instruction: 41
+  41:           Calculate: List Row = Local List Row                                    PASSED  Next Instruction: 42
+  42:           Calculate: Max Choices = Local Max Choices                              PASSED  Next Instruction: 43
+  43:           Calculate: Dialogs = Local Dialogs                                      PASSED  Next Instruction: 44
+  44:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.RF JSON Build List
+RETURNING TO: WA.Enhanced RF Constructor
+  10:                Call: RF JSON Build List                                           PASSED  Next Instruction: 12
+ENTERING: WA.DB!Exec SF Build RF JSON String
+SQL STATEMENT { SELECT dbo.usf_build_json_string ( NULL , 'KEL31732 (Pop-Tart Frosted Strawberry)' , 'Loc: DD02A7 Pri: 99' , 'LPN: SPT024' , 'Pick in Reserve' , NULL , NULL , NULL , NULL , 'Replenishment' , ' F6:Mss F9:Skip' , NULL , 'LPN' , 'FALSE' , '*' , 'PROMPT' )}
+---- "heading":"Replenishment","content":{"lines":["KEL31732 (Pop-Tart Frosted Strawberry)","Loc: DD02A7 Pri: 99","LPN: SPT024","Pick in Reserve"]},"options": [ { "value": "F6", "text": "Mss" }, { "value": "F9", "text": "Skip" } ],"prompt":{"default":"","display_value":"LPN","masked":{"on":"FALSE","char":"*"}}
+-------- ( 1 row affected )
+   1:            Database: Exec SF Build RF JSON String                                 PASSED  Next Instruction: 3
+   3:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.DB!Exec SF Build RF JSON String
+RETURNING TO: WA.Enhanced RF Constructor
+  12:                Call: DB!Exec SF Build RF JSON String                              PASSED  Next Instruction: 14
+  14:           Calculate: SYS_JSON_DIALOG = RF JSON String                             PASSED  Next Instruction: 15
+  15:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.Enhanced RF Constructor
+RETURNING TO: WA.ORP - Scan LPN
+   9:                Call: Enhanced RF Constructor                                      PASSED  Next Instruction: 10
+  10:              Dialog: PRMT-1:OPT-12HH3-H                                           PASSED  Next Instruction: 17
+  17:             Compare: Dialog Field = ""?                                           FAILED  Next Instruction: 28
+ENTERING: WA.DBExec usp_orp_verify_pull_lpn
+SQL STATEMENT { DECLARE @out_sysshort NVARCHAR ( 20 ) , @out_deadlock_flag INT , @out_flag_drop INT , @out_lpn NVARCHAR ( 44 ) , @out_single_rp_flag INT , @out_multi_pir_ovg_flag INT , @out_pir_keep_qty NVARCHAR ( 20 ) EXEC [dbo].[usp_orp_verify_pull_lpn] /*Standard Variables*/ @out_sysshort = @out_sysshort OUTPUT , @out_deadlock_flag = @out_deadlock_flag OUTPUT , @in_employee_id = 'HQLLARSO' , @in_device_id = 'WT_36' , @in_wh_id = 'DE' , @in_fork_id = 'HQLLARSO' /*Specific Variables*/ , @in_dialog_field = 'SPT024' , @in_location_id = 'DD02A7' , @in_sugg_lpn = 'SPT024' , @in_item_number = 'KEL31732' , @in_expiration = '123024' , @in_pick_id = '43706941' , @in_flag_drop = 1 , @out_flag_drop = @out_flag_drop OUTPUT , @out_lpn = @out_lpn OUTPUT , @out_single_rp_flag = @out_single_rp_flag OUTPUT , @out_multi_pir_ovg_flag = @out_multi_pir_ovg_flag OUTPUT , @out_pir_keep_qty = @out_pir_keep_qty OUTPUT SELECT @out_sysshort , @out_deadlock_flag , @out_flag_drop , @out_lpn , @out_single_rp_flag , @out_multi_pir_ovg_flag , @out_pir_keep_qty}
+----  0 1 SPT024 1 0 60
+-------- ( 1 row affected )
+   1:            Database: Exec usp_orp_verify_pull_lpn                                 PASSED  Next Instruction: 2
+   2:             Compare: Deadlock Flag = 1?                                           FAILED  Next Instruction: 4
+   4:             Compare: SYS_SHORTMSG = ""?                                           PASSED  Next Instruction: 5
+   5:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.DBExec usp_orp_verify_pull_lpn
+RETURNING TO: WA.ORP - Scan LPN
+  28:                Call: DBExec usp_orp_verify_pull_lpn                               PASSED  Next Instruction: 29
+  29:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.ORP - Scan LPN
+RETURNING TO: WA._OPCO Replen - ORP
+  14:                Call: ORP - Scan LPN                                               PASSED  Next Instruction: 15
+  15:             Compare: FLAG Multi PIR = 1?                                          PASSED  Next Instruction: 16
+  16:             Compare: FLAG Multi PIR Ovg = 1?                                      FAILED  Next Instruction: 96
+ENTERING: WA.ORP - MUL PIR - Put Qty
+   1:           Calculate: ScrTxt: ORP - MUL PIR Put Qty                                PASSED  Next Instruction: 2
+ENTERING: WA.Enhanced RF Constructor
+   2:           Calculate: RF JSON String = ""                                          PASSED  Next Instruction: 3
+   3:           Calculate: SYS_JSON_DIALOG = ""                                         PASSED  Next Instruction: 4
+   4:           Calculate: RF JSON List String = ""                                     PASSED  Next Instruction: 6
+   6:           Calculate: RF Mask Character = "*"                                      PASSED  Next Instruction: 8
+ENTERING: WA.RF JSON Build LP Contents
+   1:             Compare: Dialog Type = Dialog Type List NoChoice?                     FAILED  Next Instruction: 23
+  23:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.RF JSON Build LP Contents
+RETURNING TO: WA.Enhanced RF Constructor
+   8:                Call: RF JSON Build LP Contents                                    PASSED  Next Instruction: 10
+ENTERING: WA.RF JSON Build List
+   2:           Calculate: Local Dialogs = Dialogs                                      PASSED  Next Instruction: 3
+   3:           Calculate: Local List Row = List Row                                    PASSED  Next Instruction: 4
+   4:           Calculate: Local Max Choices = Max Choices                              PASSED  Next Instruction: 6
+   6:             Compare: Dialog Type = Dialog Type Prompt?                            PASSED  Next Instruction: 9
+   9:                List: Dialog - Clear List                                          PASSED  Next Instruction: 28
+  28:                List: MNU - Row Count                                              PASSED  Next Instruction: 29
+  29:             Compare: List Row Count > 0?                                          FAILED  Next Instruction: 41
+  41:           Calculate: List Row = Local List Row                                    PASSED  Next Instruction: 42
+  42:           Calculate: Max Choices = Local Max Choices                              PASSED  Next Instruction: 43
+  43:           Calculate: Dialogs = Local Dialogs                                      PASSED  Next Instruction: 44
+  44:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.RF JSON Build List
+RETURNING TO: WA.Enhanced RF Constructor
+  10:                Call: RF JSON Build List                                           PASSED  Next Instruction: 12
+ENTERING: WA.DB!Exec SF Build RF JSON String
+SQL STATEMENT { SELECT dbo.usf_build_json_string ( NULL , NULL , 'LPN: SPT024' , 'LPN Qty: 60' , 'Qty Needed: 60' , NULL , NULL , NULL , NULL , 'Replenishment' , NULL , NULL , 'QUANTITY' , 'FALSE' , '*' , 'PROMPT' )}
+---- "heading":"Replenishment","content":{"lines":["LPN: SPT024","LPN Qty: 60","Qty Needed: 60"]},"prompt":{"default":"","display_value":"QUANTITY","masked":{"on":"FALSE","char":"*"}}
+-------- ( 1 row affected )
+   1:            Database: Exec SF Build RF JSON String                                 PASSED  Next Instruction: 3
+   3:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.DB!Exec SF Build RF JSON String
+RETURNING TO: WA.Enhanced RF Constructor
+  12:                Call: DB!Exec SF Build RF JSON String                              PASSED  Next Instruction: 14
+  14:           Calculate: SYS_JSON_DIALOG = RF JSON String                             PASSED  Next Instruction: 15
+  15:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.Enhanced RF Constructor
+RETURNING TO: WA.ORP - MUL PIR - Put Qty
+   2:                Call: Enhanced RF Constructor                                      PASSED  Next Instruction: 3
+   3:              Dialog: PRMT-1:OPT-4:LINE-H_OK                                       PASSED  Next Instruction: 5
+   5:             Compare: Dialog Field = ""?                                           FAILED  Next Instruction: 6
+ENTERING: WA.DBExec usp_orp_mul_verify_drop_qty
+SQL STATEMENT { DECLARE @out_sysshort NVARCHAR ( 20 ) , @out_deadlock_flag INT , @out_entered_qty INT , @out_mismatch_flag INT EXEC [dbo].[usp_orp_mul_verify_drop_qty] /*Standard Variables*/ @out_sysshort = @out_sysshort OUTPUT , @out_deadlock_flag = @out_deadlock_flag OUTPUT , @in_employee_id = 'HQLLARSO' , @in_device_id = 'WT_36' , @in_wh_id = 'DE' , @in_fork_id = 'HQLLARSO' /*Specific Variables*/ , @in_dialog_field = '60' , @in_pir_qty = 60 , @out_entered_qty = @out_entered_qty OUTPUT , @out_mismatch_flag = @out_mismatch_flag OUTPUT SELECT @out_sysshort , @out_deadlock_flag , @out_entered_qty , @out_mismatch_flag}
+----  0 60 0
+-------- ( 1 row affected )
+   1:            Database: Exec usp_orp_mul_verify_drop_qty                             PASSED  Next Instruction: 2
+   2:             Compare: Deadlock Flag = 1?                                           FAILED  Next Instruction: 4
+   4:             Compare: SYS_SHORTMSG = ""?                                           PASSED  Next Instruction: 5
+   5:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.DBExec usp_orp_mul_verify_drop_qty
+RETURNING TO: WA.ORP - MUL PIR - Put Qty
+   6:                Call: DBExec usp_orp_mul_verify_drop_qty                           PASSED  Next Instruction: 7
+   7:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.ORP - MUL PIR - Put Qty
+RETURNING TO: WA._OPCO Replen - ORP
+  96:                Call: ORP - MUL PIR - Put Qty                                      PASSED  Next Instruction: 97
+  97:             Compare: FLAG Mul PIR Mismatch = 1?                                   FAILED  Next Instruction: 100
+ENTERING: WA.ORP - MUL PIR Merge
+   2:           Calculate: FLAG PIR MERGE = 0                                           PASSED  Next Instruction: 3
+   3:           Calculate: PIR Merge HU ID = ""                                         PASSED  Next Instruction: 4
+   4:           Calculate: PIR Merge Heavy HU ID = ""                                   PASSED  Next Instruction: 6
+ENTERING: WA.DBExec usp_orp_mul_pir_merge_check
+SQL STATEMENT { DECLARE @out_sysshort NVARCHAR ( 20 ) , @out_deadlock_flag INT , @out_pir_merge_flag INT , @out_pir_merge_hu_id NVARCHAR ( 22 ) , @out_pir_merge_heavy_hu_id NVARCHAR ( 22 ) EXEC [dbo].[usp_orp_mul_pir_merge_check] @out_sysshort = @out_sysshort OUTPUT , @out_deadlock_flag = @out_deadlock_flag OUTPUT , @in_employee_id = 'HQLLARSO' , @in_device_id = 'WT_36' , @in_wh_id = 'DE' , @in_fork_id = 'HQLLARSO' , @in_hu_id = 'SPT024' , @out_pir_merge_flag = @out_pir_merge_flag OUTPUT , @out_pir_merge_hu_id = @out_pir_merge_hu_id OUTPUT , @out_pir_merge_heavy_hu_id = @out_pir_merge_heavy_hu_id OUTPUT SELECT @out_sysshort , @out_deadlock_flag , @out_pir_merge_flag , @out_pir_merge_hu_id , @out_pir_merge_heavy_hu_id}
+----  0 1 PIRPUT024 PIRPUT024
+-------- ( 1 row affected )
+   1:            Database: Exec usp_orp_mul_pir_merge_check                             PASSED  Next Instruction: 2
+   2:             Compare: Deadlock Flag = 1?                                           FAILED  Next Instruction: 4
+   4:             Compare: SYS_SHORTMSG = ""?                                           PASSED  Next Instruction: 5
+   5:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.DBExec usp_orp_mul_pir_merge_check
+RETURNING TO: WA.ORP - MUL PIR Merge
+   6:                Call: DBExec usp_orp_mul_pir_merge_check                           PASSED  Next Instruction: 7
+   7:             Compare: FLAG PIR MERGE = 1?                                          PASSED  Next Instruction: 9
+   9:           Calculate: ScrTxt: ORP - PIR Merge                                      PASSED  Next Instruction: 10
+ENTERING: WA.Enhanced RF Constructor
+   2:           Calculate: RF JSON String = ""                                          PASSED  Next Instruction: 3
+   3:           Calculate: SYS_JSON_DIALOG = ""                                         PASSED  Next Instruction: 4
+   4:           Calculate: RF JSON List String = ""                                     PASSED  Next Instruction: 6
+   6:           Calculate: RF Mask Character = "*"                                      PASSED  Next Instruction: 8
+ENTERING: WA.RF JSON Build LP Contents
+   1:             Compare: Dialog Type = Dialog Type List NoChoice?                     FAILED  Next Instruction: 23
+  23:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.RF JSON Build LP Contents
+RETURNING TO: WA.Enhanced RF Constructor
+   8:                Call: RF JSON Build LP Contents                                    PASSED  Next Instruction: 10
+ENTERING: WA.RF JSON Build List
+   2:           Calculate: Local Dialogs = Dialogs                                      PASSED  Next Instruction: 3
+   3:           Calculate: Local List Row = List Row                                    PASSED  Next Instruction: 4
+   4:           Calculate: Local Max Choices = Max Choices                              PASSED  Next Instruction: 6
+   6:             Compare: Dialog Type = Dialog Type Prompt?                            PASSED  Next Instruction: 9
+   9:                List: Dialog - Clear List                                          PASSED  Next Instruction: 28
+  28:                List: MNU - Row Count                                              PASSED  Next Instruction: 29
+  29:             Compare: List Row Count > 0?                                          FAILED  Next Instruction: 41
+  41:           Calculate: List Row = Local List Row                                    PASSED  Next Instruction: 42
+  42:           Calculate: Max Choices = Local Max Choices                              PASSED  Next Instruction: 43
+  43:           Calculate: Dialogs = Local Dialogs                                      PASSED  Next Instruction: 44
+  44:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.RF JSON Build List
+RETURNING TO: WA.Enhanced RF Constructor
+  10:                Call: RF JSON Build List                                           PASSED  Next Instruction: 12
+ENTERING: WA.DB!Exec SF Build RF JSON String
+SQL STATEMENT { SELECT dbo.usf_build_json_string ( NULL , NULL , 'Loc: BULK001' , 'LPN: SPT024' , 'Combo LPN:PIRPUT024' , NULL , NULL , NULL , NULL , 'Replenishment' , NULL , 'PIRPUT024' , 'BOTTOM LPN' , 'FALSE' , '*' , 'PROMPT' )}
+---- "heading":"Replenishment","content":{"lines":["Loc: BULK001","LPN: SPT024","Combo LPN:PIRPUT024"]},"prompt":{"default":"PIRPUT024","display_value":"BOTTOM LPN","masked":{"on":"FALSE","char":"*"}}
+-------- ( 1 row affected )
+   1:            Database: Exec SF Build RF JSON String                                 PASSED  Next Instruction: 3
+   3:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.DB!Exec SF Build RF JSON String
+RETURNING TO: WA.Enhanced RF Constructor
+  12:                Call: DB!Exec SF Build RF JSON String                              PASSED  Next Instruction: 14
+  14:           Calculate: SYS_JSON_DIALOG = RF JSON String                             PASSED  Next Instruction: 15
+  15:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.Enhanced RF Constructor
+RETURNING TO: WA.ORP - MUL PIR Merge
+  10:                Call: Enhanced RF Constructor                                      PASSED  Next Instruction: 11
+  11:              Dialog: PRMT-1:OPT-3:LINE-N                                          PASSED  Next Instruction: 12
+  12:             Compare: Dialog Field = ""?                                           FAILED  Next Instruction: 13
+ENTERING: WA.DBExec usp_orp_mul_pir_merge
+SQL STATEMENT { DECLARE @out_sysshort NVARCHAR ( 20 ) , @out_deadlock_flag INT , @out_merged_lpn NVARCHAR ( 22 ) EXEC [dbo].[usp_orp_mul_pir_merge] @out_sysshort = @out_sysshort OUTPUT , @out_deadlock_flag = @out_deadlock_flag OUTPUT , @in_employee_id = 'HQLLARSO' , @in_device_id = 'WT_36' , @in_wh_id = 'DE' , @in_fork_id = 'HQLLARSO' , @in_hu_id = 'SPT024' , @in_pir_merge_hu_id = 'PIRPUT024' , @in_dialog_field = 'PIRTST410' , @out_merged_lpn = @out_merged_lpn OUTPUT SELECT @out_sysshort , @out_deadlock_flag , @out_merged_lpn}
+---- NOT FOR PLT BATCH 0
+-------- ( 1 row affected )
+   1:            Database: Exec usp_orp_mul_pir_merge                                   PASSED  Next Instruction: 2
+   2:             Compare: Deadlock Flag = 1?                                           FAILED  Next Instruction: 4
+   4:             Compare: SYS_SHORTMSG = ""?                                           FAILED  Next Instruction: 6
+   6:              Return: FAIL                                                         FAILED  Next Instruction: -1
+LEAVING: WA.DBExec usp_orp_mul_pir_merge
+RETURNING TO: WA.ORP - MUL PIR Merge
+  13:                Call: DBExec usp_orp_mul_pir_merge                                 FAILED  Next Instruction: 9
+   9:           Calculate: ScrTxt: ORP - PIR Merge                                      PASSED  Next Instruction: 10
+ENTERING: WA.Enhanced RF Constructor
+   2:           Calculate: RF JSON String = ""                                          PASSED  Next Instruction: 3
+   3:           Calculate: SYS_JSON_DIALOG = ""                                         PASSED  Next Instruction: 4
+   4:           Calculate: RF JSON List String = ""                                     PASSED  Next Instruction: 6
+   6:           Calculate: RF Mask Character = "*"                                      PASSED  Next Instruction: 8
+ENTERING: WA.RF JSON Build LP Contents
+   1:             Compare: Dialog Type = Dialog Type List NoChoice?                     FAILED  Next Instruction: 23
+  23:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.RF JSON Build LP Contents
+RETURNING TO: WA.Enhanced RF Constructor
+   8:                Call: RF JSON Build LP Contents                                    PASSED  Next Instruction: 10
+ENTERING: WA.RF JSON Build List
+   2:           Calculate: Local Dialogs = Dialogs                                      PASSED  Next Instruction: 3
+   3:           Calculate: Local List Row = List Row                                    PASSED  Next Instruction: 4
+   4:           Calculate: Local Max Choices = Max Choices                              PASSED  Next Instruction: 6
+   6:             Compare: Dialog Type = Dialog Type Prompt?                            PASSED  Next Instruction: 9
+   9:                List: Dialog - Clear List                                          PASSED  Next Instruction: 28
+  28:                List: MNU - Row Count                                              PASSED  Next Instruction: 29
+  29:             Compare: List Row Count > 0?                                          FAILED  Next Instruction: 41
+  41:           Calculate: List Row = Local List Row                                    PASSED  Next Instruction: 42
+  42:           Calculate: Max Choices = Local Max Choices                              PASSED  Next Instruction: 43
+  43:           Calculate: Dialogs = Local Dialogs                                      PASSED  Next Instruction: 44
+  44:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.RF JSON Build List
+RETURNING TO: WA.Enhanced RF Constructor
+  10:                Call: RF JSON Build List                                           PASSED  Next Instruction: 12
+ENTERING: WA.DB!Exec SF Build RF JSON String
+SQL STATEMENT { SELECT dbo.usf_build_json_string ( NULL , NULL , 'Loc: BULK001' , 'LPN: ' , 'Combo LPN:PIRPUT024' , NULL , NULL , NULL , 'NOT FOR PLT BATCH' , 'Replenishment' , NULL , 'PIRPUT024' , 'BOTTOM LPN' , 'FALSE' , '*' , 'PROMPT' )}
+---- "heading":"Replenishment","content":{"paragraph":"<scan style='color:red;'>NOT FOR PLT BATCH</scan>","lines":["Loc: BULK001","LPN: ","Combo LPN:PIRPUT024"]},"prompt":{"default":"PIRPUT024","display_value":"BOTTOM LPN","masked":{"on":"FALSE","char":"*"}}
+-------- ( 1 row affected )
+   1:            Database: Exec SF Build RF JSON String                                 PASSED  Next Instruction: 3
+   3:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.DB!Exec SF Build RF JSON String
+RETURNING TO: WA.Enhanced RF Constructor
+  12:                Call: DB!Exec SF Build RF JSON String                              PASSED  Next Instruction: 14
+  14:           Calculate: SYS_JSON_DIALOG = RF JSON String                             PASSED  Next Instruction: 15
+  15:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.Enhanced RF Constructor
+RETURNING TO: WA.ORP - MUL PIR Merge
+  10:                Call: Enhanced RF Constructor                                      PASSED  Next Instruction: 11
+  11:              Dialog: PRMT-1:OPT-3:LINE-N                                          PASSED  Next Instruction: 12
+  12:             Compare: Dialog Field = ""?                                           FAILED  Next Instruction: 13
+ENTERING: WA.DBExec usp_orp_mul_pir_merge
+SQL STATEMENT { DECLARE @out_sysshort NVARCHAR ( 20 ) , @out_deadlock_flag INT , @out_merged_lpn NVARCHAR ( 22 ) EXEC [dbo].[usp_orp_mul_pir_merge] @out_sysshort = @out_sysshort OUTPUT , @out_deadlock_flag = @out_deadlock_flag OUTPUT , @in_employee_id = 'HQLLARSO' , @in_device_id = 'WT_36' , @in_wh_id = 'DE' , @in_fork_id = 'HQLLARSO' , @in_hu_id = NULL , @in_pir_merge_hu_id = 'PIRPUT024' , @in_dialog_field = 'PIRPUT024' , @out_merged_lpn = @out_merged_lpn OUTPUT SELECT @out_sysshort , @out_deadlock_flag , @out_merged_lpn}
+---- PLT BATCH NOT FOUND 0
+-------- ( 1 row affected )
+   1:            Database: Exec usp_orp_mul_pir_merge                                   PASSED  Next Instruction: 2
+   2:             Compare: Deadlock Flag = 1?                                           FAILED  Next Instruction: 4
+   4:             Compare: SYS_SHORTMSG = ""?                                           FAILED  Next Instruction: 6
+   6:              Return: FAIL                                                         FAILED  Next Instruction: -1
+LEAVING: WA.DBExec usp_orp_mul_pir_merge
+RETURNING TO: WA.ORP - MUL PIR Merge
+  13:                Call: DBExec usp_orp_mul_pir_merge                                 FAILED  Next Instruction: 9
+   9:           Calculate: ScrTxt: ORP - PIR Merge                                      PASSED  Next Instruction: 10
+ENTERING: WA.Enhanced RF Constructor
+   2:           Calculate: RF JSON String = ""                                          PASSED  Next Instruction: 3
+   3:           Calculate: SYS_JSON_DIALOG = ""                                         PASSED  Next Instruction: 4
+   4:           Calculate: RF JSON List String = ""                                     PASSED  Next Instruction: 6
+   6:           Calculate: RF Mask Character = "*"                                      PASSED  Next Instruction: 8
+ENTERING: WA.RF JSON Build LP Contents
+   1:             Compare: Dialog Type = Dialog Type List NoChoice?                     FAILED  Next Instruction: 23
+  23:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.RF JSON Build LP Contents
+RETURNING TO: WA.Enhanced RF Constructor
+   8:                Call: RF JSON Build LP Contents                                    PASSED  Next Instruction: 10
+ENTERING: WA.RF JSON Build List
+   2:           Calculate: Local Dialogs = Dialogs                                      PASSED  Next Instruction: 3
+   3:           Calculate: Local List Row = List Row                                    PASSED  Next Instruction: 4
+   4:           Calculate: Local Max Choices = Max Choices                              PASSED  Next Instruction: 6
+   6:             Compare: Dialog Type = Dialog Type Prompt?                            PASSED  Next Instruction: 9
+   9:                List: Dialog - Clear List                                          PASSED  Next Instruction: 28
+  28:                List: MNU - Row Count                                              PASSED  Next Instruction: 29
+  29:             Compare: List Row Count > 0?                                          FAILED  Next Instruction: 41
+  41:           Calculate: List Row = Local List Row                                    PASSED  Next Instruction: 42
+  42:           Calculate: Max Choices = Local Max Choices                              PASSED  Next Instruction: 43
+  43:           Calculate: Dialogs = Local Dialogs                                      PASSED  Next Instruction: 44
+  44:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.RF JSON Build List
+RETURNING TO: WA.Enhanced RF Constructor
+  10:                Call: RF JSON Build List                                           PASSED  Next Instruction: 12
+ENTERING: WA.DB!Exec SF Build RF JSON String
+SQL STATEMENT { SELECT dbo.usf_build_json_string ( NULL , NULL , 'Loc: BULK001' , 'LPN: ' , 'Combo LPN:PIRPUT024' , NULL , NULL , NULL , 'PLT BATCH NOT FOUND' , 'Replenishment' , NULL , 'PIRPUT024' , 'BOTTOM LPN' , 'FALSE' , '*' , 'PROMPT' )}
+---- "heading":"Replenishment","content":{"paragraph":"<scan style='color:red;'>PLT BATCH NOT FOUND</scan>","lines":["Loc: BULK001","LPN: ","Combo LPN:PIRPUT024"]},"prompt":{"default":"PIRPUT024","display_value":"BOTTOM LPN","masked":{"on":"FALSE","char":"*"}}
+-------- ( 1 row affected )
+   1:            Database: Exec SF Build RF JSON String                                 PASSED  Next Instruction: 3
+   3:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.DB!Exec SF Build RF JSON String
+RETURNING TO: WA.Enhanced RF Constructor
+  12:                Call: DB!Exec SF Build RF JSON String                              PASSED  Next Instruction: 14
+  14:           Calculate: SYS_JSON_DIALOG = RF JSON String                             PASSED  Next Instruction: 15
+  15:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.Enhanced RF Constructor
+RETURNING TO: WA.ORP - MUL PIR Merge
+  10:                Call: Enhanced RF Constructor                                      PASSED  Next Instruction: 11
+  11:              Dialog: PRMT-1:OPT-3:LINE-N                                          PASSED  Next Instruction: 12
+  12:             Compare: Dialog Field = ""?                                           FAILED  Next Instruction: 13
+ENTERING: WA.DBExec usp_orp_mul_pir_merge
+SQL STATEMENT { DECLARE @out_sysshort NVARCHAR ( 20 ) , @out_deadlock_flag INT , @out_merged_lpn NVARCHAR ( 22 ) EXEC [dbo].[usp_orp_mul_pir_merge] @out_sysshort = @out_sysshort OUTPUT , @out_deadlock_flag = @out_deadlock_flag OUTPUT , @in_employee_id = 'HQLLARSO' , @in_device_id = 'WT_36' , @in_wh_id = 'DE' , @in_fork_id = 'HQLLARSO' , @in_hu_id = NULL , @in_pir_merge_hu_id = 'PIRPUT024' , @in_dialog_field = 'SPT024' , @out_merged_lpn = @out_merged_lpn OUTPUT SELECT @out_sysshort , @out_deadlock_flag , @out_merged_lpn}
+---- PLT BATCH NOT FOUND 0
+-------- ( 1 row affected )
+   1:            Database: Exec usp_orp_mul_pir_merge                                   PASSED  Next Instruction: 2
+   2:             Compare: Deadlock Flag = 1?                                           FAILED  Next Instruction: 4
+   4:             Compare: SYS_SHORTMSG = ""?                                           FAILED  Next Instruction: 6
+   6:              Return: FAIL                                                         FAILED  Next Instruction: -1
+LEAVING: WA.DBExec usp_orp_mul_pir_merge
+RETURNING TO: WA.ORP - MUL PIR Merge
+  13:                Call: DBExec usp_orp_mul_pir_merge                                 FAILED  Next Instruction: 9
+   9:           Calculate: ScrTxt: ORP - PIR Merge                                      PASSED  Next Instruction: 10
+ENTERING: WA.Enhanced RF Constructor
+   2:           Calculate: RF JSON String = ""                                          PASSED  Next Instruction: 3
+   3:           Calculate: SYS_JSON_DIALOG = ""                                         PASSED  Next Instruction: 4
+   4:           Calculate: RF JSON List String = ""                                     PASSED  Next Instruction: 6
+   6:           Calculate: RF Mask Character = "*"                                      PASSED  Next Instruction: 8
+ENTERING: WA.RF JSON Build LP Contents
+   1:             Compare: Dialog Type = Dialog Type List NoChoice?                     FAILED  Next Instruction: 23
+  23:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.RF JSON Build LP Contents
+RETURNING TO: WA.Enhanced RF Constructor
+   8:                Call: RF JSON Build LP Contents                                    PASSED  Next Instruction: 10
+ENTERING: WA.RF JSON Build List
+   2:           Calculate: Local Dialogs = Dialogs                                      PASSED  Next Instruction: 3
+   3:           Calculate: Local List Row = List Row                                    PASSED  Next Instruction: 4
+   4:           Calculate: Local Max Choices = Max Choices                              PASSED  Next Instruction: 6
+   6:             Compare: Dialog Type = Dialog Type Prompt?                            PASSED  Next Instruction: 9
+   9:                List: Dialog - Clear List                                          PASSED  Next Instruction: 28
+  28:                List: MNU - Row Count                                              PASSED  Next Instruction: 29
+  29:             Compare: List Row Count > 0?                                          FAILED  Next Instruction: 41
+  41:           Calculate: List Row = Local List Row                                    PASSED  Next Instruction: 42
+  42:           Calculate: Max Choices = Local Max Choices                              PASSED  Next Instruction: 43
+  43:           Calculate: Dialogs = Local Dialogs                                      PASSED  Next Instruction: 44
+  44:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.RF JSON Build List
+RETURNING TO: WA.Enhanced RF Constructor
+  10:                Call: RF JSON Build List                                           PASSED  Next Instruction: 12
+ENTERING: WA.DB!Exec SF Build RF JSON String
+SQL STATEMENT { SELECT dbo.usf_build_json_string ( NULL , NULL , 'Loc: BULK001' , 'LPN: ' , 'Combo LPN:PIRPUT024' , NULL , NULL , NULL , 'PLT BATCH NOT FOUND' , 'Replenishment' , NULL , 'PIRPUT024' , 'BOTTOM LPN' , 'FALSE' , '*' , 'PROMPT' )}
+---- "heading":"Replenishment","content":{"paragraph":"<scan style='color:red;'>PLT BATCH NOT FOUND</scan>","lines":["Loc: BULK001","LPN: ","Combo LPN:PIRPUT024"]},"prompt":{"default":"PIRPUT024","display_value":"BOTTOM LPN","masked":{"on":"FALSE","char":"*"}}
+-------- ( 1 row affected )
+   1:            Database: Exec SF Build RF JSON String                                 PASSED  Next Instruction: 3
+   3:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.DB!Exec SF Build RF JSON String
+RETURNING TO: WA.Enhanced RF Constructor
+  12:                Call: DB!Exec SF Build RF JSON String                              PASSED  Next Instruction: 14
+  14:           Calculate: SYS_JSON_DIALOG = RF JSON String                             PASSED  Next Instruction: 15
+  15:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.Enhanced RF Constructor
+RETURNING TO: WA.ORP - MUL PIR Merge
+  10:                Call: Enhanced RF Constructor                                      PASSED  Next Instruction: 11
+  11:              Dialog: PRMT-1:OPT-3:LINE-N                                          FAILED  Next Instruction: 12
+  12:             Compare: Dialog Field = ""?                                           FAILED  Next Instruction: 13
+ENTERING: WA.DBExec usp_orp_mul_pir_merge
+SQL STATEMENT { DECLARE @out_sysshort NVARCHAR ( 20 ) , @out_deadlock_flag INT , @out_merged_lpn NVARCHAR ( 22 ) EXEC [dbo].[usp_orp_mul_pir_merge] @out_sysshort = @out_sysshort OUTPUT , @out_deadlock_flag = @out_deadlock_flag OUTPUT , @in_employee_id = 'HQLLARSO' , @in_device_id = 'WT_36' , @in_wh_id = 'DE' , @in_fork_id = 'HQLLARSO' , @in_hu_id = NULL , @in_pir_merge_hu_id = 'PIRPUT024' , @in_dialog_field = 'PIRPUT024' , @out_merged_lpn = @out_merged_lpn OUTPUT SELECT @out_sysshort , @out_deadlock_flag , @out_merged_lpn}
+---- PLT BATCH NOT FOUND 0
+-------- ( 1 row affected )
+   1:            Database: Exec usp_orp_mul_pir_merge                                   PASSED  Next Instruction: 2
+   2:             Compare: Deadlock Flag = 1?                                           FAILED  Next Instruction: 4
+   4:             Compare: SYS_SHORTMSG = ""?                                           FAILED  Next Instruction: 6
+   6:              Return: FAIL                                                         FAILED  Next Instruction: -1
+LEAVING: WA.DBExec usp_orp_mul_pir_merge
+RETURNING TO: WA.ORP - MUL PIR Merge
+  13:                Call: DBExec usp_orp_mul_pir_merge                                 FAILED  Next Instruction: 9
+   9:           Calculate: ScrTxt: ORP - PIR Merge                                      PASSED  Next Instruction: 10
+ENTERING: WA.Enhanced RF Constructor
+   2:           Calculate: RF JSON String = ""                                          PASSED  Next Instruction: 3
+   3:           Calculate: SYS_JSON_DIALOG = ""                                         PASSED  Next Instruction: 4
+   4:           Calculate: RF JSON List String = ""                                     PASSED  Next Instruction: 6
+   6:           Calculate: RF Mask Character = "*"                                      PASSED  Next Instruction: 8
+ENTERING: WA.RF JSON Build LP Contents
+   1:             Compare: Dialog Type = Dialog Type List NoChoice?                     FAILED  Next Instruction: 23
+  23:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.RF JSON Build LP Contents
+RETURNING TO: WA.Enhanced RF Constructor
+   8:                Call: RF JSON Build LP Contents                                    PASSED  Next Instruction: 10
+ENTERING: WA.RF JSON Build List
+   2:           Calculate: Local Dialogs = Dialogs                                      PASSED  Next Instruction: 3
+   3:           Calculate: Local List Row = List Row                                    PASSED  Next Instruction: 4
+   4:           Calculate: Local Max Choices = Max Choices                              PASSED  Next Instruction: 6
+   6:             Compare: Dialog Type = Dialog Type Prompt?                            PASSED  Next Instruction: 9
+   9:                List: Dialog - Clear List                                          PASSED  Next Instruction: 28
+  28:                List: MNU - Row Count                                              PASSED  Next Instruction: 29
+  29:             Compare: List Row Count > 0?                                          FAILED  Next Instruction: 41
+  41:           Calculate: List Row = Local List Row                                    PASSED  Next Instruction: 42
+  42:           Calculate: Max Choices = Local Max Choices                              PASSED  Next Instruction: 43
+  43:           Calculate: Dialogs = Local Dialogs                                      PASSED  Next Instruction: 44
+  44:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.RF JSON Build List
+RETURNING TO: WA.Enhanced RF Constructor
+  10:                Call: RF JSON Build List                                           PASSED  Next Instruction: 12
+ENTERING: WA.DB!Exec SF Build RF JSON String
+SQL STATEMENT { SELECT dbo.usf_build_json_string ( NULL , NULL , 'Loc: BULK001' , 'LPN: ' , 'Combo LPN:PIRPUT024' , NULL , NULL , NULL , 'PLT BATCH NOT FOUND' , 'Replenishment' , NULL , 'PIRPUT024' , 'BOTTOM LPN' , 'FALSE' , '*' , 'PROMPT' )}
+---- "heading":"Replenishment","content":{"paragraph":"<scan style='color:red;'>PLT BATCH NOT FOUND</scan>","lines":["Loc: BULK001","LPN: ","Combo LPN:PIRPUT024"]},"prompt":{"default":"PIRPUT024","display_value":"BOTTOM LPN","masked":{"on":"FALSE","char":"*"}}
+-------- ( 1 row affected )
+   1:            Database: Exec SF Build RF JSON String                                 PASSED  Next Instruction: 3
+   3:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.DB!Exec SF Build RF JSON String
+RETURNING TO: WA.Enhanced RF Constructor
+  12:                Call: DB!Exec SF Build RF JSON String                              PASSED  Next Instruction: 14
+  14:           Calculate: SYS_JSON_DIALOG = RF JSON String                             PASSED  Next Instruction: 15
+  15:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.Enhanced RF Constructor
+RETURNING TO: WA.ORP - MUL PIR Merge
+  10:                Call: Enhanced RF Constructor                                      PASSED  Next Instruction: 11
+  11:              Dialog: PRMT-1:OPT-3:LINE-N                                          PASSED  Next Instruction: 12
+  12:             Compare: Dialog Field = ""?                                           FAILED  Next Instruction: 13
+ENTERING: WA.DBExec usp_orp_mul_pir_merge
+SQL STATEMENT { DECLARE @out_sysshort NVARCHAR ( 20 ) , @out_deadlock_flag INT , @out_merged_lpn NVARCHAR ( 22 ) EXEC [dbo].[usp_orp_mul_pir_merge] @out_sysshort = @out_sysshort OUTPUT , @out_deadlock_flag = @out_deadlock_flag OUTPUT , @in_employee_id = 'HQLLARSO' , @in_device_id = 'WT_36' , @in_wh_id = 'DE' , @in_fork_id = 'HQLLARSO' , @in_hu_id = NULL , @in_pir_merge_hu_id = 'PIRPUT024' , @in_dialog_field = 'PIRPUT024' , @out_merged_lpn = @out_merged_lpn OUTPUT SELECT @out_sysshort , @out_deadlock_flag , @out_merged_lpn}
+---- PLT BATCH NOT FOUND 0
+-------- ( 1 row affected )
+   1:            Database: Exec usp_orp_mul_pir_merge                                   PASSED  Next Instruction: 2
+   2:             Compare: Deadlock Flag = 1?                                           FAILED  Next Instruction: 4
+   4:             Compare: SYS_SHORTMSG = ""?                                           FAILED  Next Instruction: 6
+   6:              Return: FAIL                                                         FAILED  Next Instruction: -1
+LEAVING: WA.DBExec usp_orp_mul_pir_merge
+RETURNING TO: WA.ORP - MUL PIR Merge
+  13:                Call: DBExec usp_orp_mul_pir_merge                                 FAILED  Next Instruction: 9
+   9:           Calculate: ScrTxt: ORP - PIR Merge                                      PASSED  Next Instruction: 10
+ENTERING: WA.Enhanced RF Constructor
+   2:           Calculate: RF JSON String = ""                                          PASSED  Next Instruction: 3
+   3:           Calculate: SYS_JSON_DIALOG = ""                                         PASSED  Next Instruction: 4
+   4:           Calculate: RF JSON List String = ""                                     PASSED  Next Instruction: 6
+   6:           Calculate: RF Mask Character = "*"                                      PASSED  Next Instruction: 8
+ENTERING: WA.RF JSON Build LP Contents
+   1:             Compare: Dialog Type = Dialog Type List NoChoice?                     FAILED  Next Instruction: 23
+  23:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.RF JSON Build LP Contents
+RETURNING TO: WA.Enhanced RF Constructor
+   8:                Call: RF JSON Build LP Contents                                    PASSED  Next Instruction: 10
+ENTERING: WA.RF JSON Build List
+   2:           Calculate: Local Dialogs = Dialogs                                      PASSED  Next Instruction: 3
+   3:           Calculate: Local List Row = List Row                                    PASSED  Next Instruction: 4
+   4:           Calculate: Local Max Choices = Max Choices                              PASSED  Next Instruction: 6
+   6:             Compare: Dialog Type = Dialog Type Prompt?                            PASSED  Next Instruction: 9
+   9:                List: Dialog - Clear List                                          PASSED  Next Instruction: 28
+  28:                List: MNU - Row Count                                              PASSED  Next Instruction: 29
+  29:             Compare: List Row Count > 0?                                          FAILED  Next Instruction: 41
+  41:           Calculate: List Row = Local List Row                                    PASSED  Next Instruction: 42
+  42:           Calculate: Max Choices = Local Max Choices                              PASSED  Next Instruction: 43
+  43:           Calculate: Dialogs = Local Dialogs                                      PASSED  Next Instruction: 44
+  44:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.RF JSON Build List
+RETURNING TO: WA.Enhanced RF Constructor
+  10:                Call: RF JSON Build List                                           PASSED  Next Instruction: 12
+ENTERING: WA.DB!Exec SF Build RF JSON String
+SQL STATEMENT { SELECT dbo.usf_build_json_string ( NULL , NULL , 'Loc: BULK001' , 'LPN: ' , 'Combo LPN:PIRPUT024' , NULL , NULL , NULL , 'PLT BATCH NOT FOUND' , 'Replenishment' , NULL , 'PIRPUT024' , 'BOTTOM LPN' , 'FALSE' , '*' , 'PROMPT' )}
+---- "heading":"Replenishment","content":{"paragraph":"<scan style='color:red;'>PLT BATCH NOT FOUND</scan>","lines":["Loc: BULK001","LPN: ","Combo LPN:PIRPUT024"]},"prompt":{"default":"PIRPUT024","display_value":"BOTTOM LPN","masked":{"on":"FALSE","char":"*"}}
+-------- ( 1 row affected )
+   1:            Database: Exec SF Build RF JSON String                                 PASSED  Next Instruction: 3
+   3:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.DB!Exec SF Build RF JSON String
+RETURNING TO: WA.Enhanced RF Constructor
+  12:                Call: DB!Exec SF Build RF JSON String                              PASSED  Next Instruction: 14
+  14:           Calculate: SYS_JSON_DIALOG = RF JSON String                             PASSED  Next Instruction: 15
+  15:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.Enhanced RF Constructor
+RETURNING TO: WA.ORP - MUL PIR Merge
+  10:                Call: Enhanced RF Constructor                                      PASSED  Next Instruction: 11
+  11:              Dialog: PRMT-1:OPT-3:LINE-N                                          PASSED  Next Instruction: 12
+  12:             Compare: Dialog Field = ""?                                           FAILED  Next Instruction: 13
+ENTERING: WA.DBExec usp_orp_mul_pir_merge
+SQL STATEMENT { DECLARE @out_sysshort NVARCHAR ( 20 ) , @out_deadlock_flag INT , @out_merged_lpn NVARCHAR ( 22 ) EXEC [dbo].[usp_orp_mul_pir_merge] @out_sysshort = @out_sysshort OUTPUT , @out_deadlock_flag = @out_deadlock_flag OUTPUT , @in_employee_id = 'HQLLARSO' , @in_device_id = 'WT_36' , @in_wh_id = 'DE' , @in_fork_id = 'HQLLARSO' , @in_hu_id = NULL , @in_pir_merge_hu_id = 'PIRPUT024' , @in_dialog_field = 'PIRTST410' , @out_merged_lpn = @out_merged_lpn OUTPUT SELECT @out_sysshort , @out_deadlock_flag , @out_merged_lpn}
+---- PLT BATCH NOT FOUND 0
+-------- ( 1 row affected )
+   1:            Database: Exec usp_orp_mul_pir_merge                                   PASSED  Next Instruction: 2
+   2:             Compare: Deadlock Flag = 1?                                           FAILED  Next Instruction: 4
+   4:             Compare: SYS_SHORTMSG = ""?                                           FAILED  Next Instruction: 6
+   6:              Return: FAIL                                                         FAILED  Next Instruction: -1
+LEAVING: WA.DBExec usp_orp_mul_pir_merge
+RETURNING TO: WA.ORP - MUL PIR Merge
+  13:                Call: DBExec usp_orp_mul_pir_merge                                 FAILED  Next Instruction: 9
+   9:           Calculate: ScrTxt: ORP - PIR Merge                                      PASSED  Next Instruction: 10
+ENTERING: WA.Enhanced RF Constructor
+   2:           Calculate: RF JSON String = ""                                          PASSED  Next Instruction: 3
+   3:           Calculate: SYS_JSON_DIALOG = ""                                         PASSED  Next Instruction: 4
+   4:           Calculate: RF JSON List String = ""                                     PASSED  Next Instruction: 6
+   6:           Calculate: RF Mask Character = "*"                                      PASSED  Next Instruction: 8
+ENTERING: WA.RF JSON Build LP Contents
+   1:             Compare: Dialog Type = Dialog Type List NoChoice?                     FAILED  Next Instruction: 23
+  23:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.RF JSON Build LP Contents
+RETURNING TO: WA.Enhanced RF Constructor
+   8:                Call: RF JSON Build LP Contents                                    PASSED  Next Instruction: 10
+ENTERING: WA.RF JSON Build List
+   2:           Calculate: Local Dialogs = Dialogs                                      PASSED  Next Instruction: 3
+   3:           Calculate: Local List Row = List Row                                    PASSED  Next Instruction: 4
+   4:           Calculate: Local Max Choices = Max Choices                              PASSED  Next Instruction: 6
+   6:             Compare: Dialog Type = Dialog Type Prompt?                            PASSED  Next Instruction: 9
+   9:                List: Dialog - Clear List                                          PASSED  Next Instruction: 28
+  28:                List: MNU - Row Count                                              PASSED  Next Instruction: 29
+  29:             Compare: List Row Count > 0?                                          FAILED  Next Instruction: 41
+  41:           Calculate: List Row = Local List Row                                    PASSED  Next Instruction: 42
+  42:           Calculate: Max Choices = Local Max Choices                              PASSED  Next Instruction: 43
+  43:           Calculate: Dialogs = Local Dialogs                                      PASSED  Next Instruction: 44
+  44:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.RF JSON Build List
+RETURNING TO: WA.Enhanced RF Constructor
+  10:                Call: RF JSON Build List                                           PASSED  Next Instruction: 12
+ENTERING: WA.DB!Exec SF Build RF JSON String
+SQL STATEMENT { SELECT dbo.usf_build_json_string ( NULL , NULL , 'Loc: BULK001' , 'LPN: ' , 'Combo LPN:PIRPUT024' , NULL , NULL , NULL , 'PLT BATCH NOT FOUND' , 'Replenishment' , NULL , 'PIRPUT024' , 'BOTTOM LPN' , 'FALSE' , '*' , 'PROMPT' )}
+---- "heading":"Replenishment","content":{"paragraph":"<scan style='color:red;'>PLT BATCH NOT FOUND</scan>","lines":["Loc: BULK001","LPN: ","Combo LPN:PIRPUT024"]},"prompt":{"default":"PIRPUT024","display_value":"BOTTOM LPN","masked":{"on":"FALSE","char":"*"}}
+-------- ( 1 row affected )
+   1:            Database: Exec SF Build RF JSON String                                 PASSED  Next Instruction: 3
+   3:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.DB!Exec SF Build RF JSON String
+RETURNING TO: WA.Enhanced RF Constructor
+  12:                Call: DB!Exec SF Build RF JSON String                              PASSED  Next Instruction: 14
+  14:           Calculate: SYS_JSON_DIALOG = RF JSON String                             PASSED  Next Instruction: 15
+  15:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.Enhanced RF Constructor
+RETURNING TO: WA.ORP - MUL PIR Merge
+  10:                Call: Enhanced RF Constructor                                      PASSED  Next Instruction: 11
+  11:              Dialog: PRMT-1:OPT-3:LINE-N                                          PASSED  Next Instruction: 12
+  12:             Compare: Dialog Field = ""?                                           FAILED  Next Instruction: 13
+ENTERING: WA.DBExec usp_orp_mul_pir_merge
+SQL STATEMENT { DECLARE @out_sysshort NVARCHAR ( 20 ) , @out_deadlock_flag INT , @out_merged_lpn NVARCHAR ( 22 ) EXEC [dbo].[usp_orp_mul_pir_merge] @out_sysshort = @out_sysshort OUTPUT , @out_deadlock_flag = @out_deadlock_flag OUTPUT , @in_employee_id = 'HQLLARSO' , @in_device_id = 'WT_36' , @in_wh_id = 'DE' , @in_fork_id = 'HQLLARSO' , @in_hu_id = NULL , @in_pir_merge_hu_id = 'PIRPUT024' , @in_dialog_field = 'PIRTST410' , @out_merged_lpn = @out_merged_lpn OUTPUT SELECT @out_sysshort , @out_deadlock_flag , @out_merged_lpn}
+---- PLT BATCH NOT FOUND 0
+-------- ( 1 row affected )
+   1:            Database: Exec usp_orp_mul_pir_merge                                   PASSED  Next Instruction: 2
+   2:             Compare: Deadlock Flag = 1?                                           FAILED  Next Instruction: 4
+   4:             Compare: SYS_SHORTMSG = ""?                                           FAILED  Next Instruction: 6
+   6:              Return: FAIL                                                         FAILED  Next Instruction: -1
+LEAVING: WA.DBExec usp_orp_mul_pir_merge
+RETURNING TO: WA.ORP - MUL PIR Merge
+  13:                Call: DBExec usp_orp_mul_pir_merge                                 FAILED  Next Instruction: 9
+   9:           Calculate: ScrTxt: ORP - PIR Merge                                      PASSED  Next Instruction: 10
+ENTERING: WA.Enhanced RF Constructor
+   2:           Calculate: RF JSON String = ""                                          PASSED  Next Instruction: 3
+   3:           Calculate: SYS_JSON_DIALOG = ""                                         PASSED  Next Instruction: 4
+   4:           Calculate: RF JSON List String = ""                                     PASSED  Next Instruction: 6
+   6:           Calculate: RF Mask Character = "*"                                      PASSED  Next Instruction: 8
+ENTERING: WA.RF JSON Build LP Contents
+   1:             Compare: Dialog Type = Dialog Type List NoChoice?                     FAILED  Next Instruction: 23
+  23:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.RF JSON Build LP Contents
+RETURNING TO: WA.Enhanced RF Constructor
+   8:                Call: RF JSON Build LP Contents                                    PASSED  Next Instruction: 10
+ENTERING: WA.RF JSON Build List
+   2:           Calculate: Local Dialogs = Dialogs                                      PASSED  Next Instruction: 3
+   3:           Calculate: Local List Row = List Row                                    PASSED  Next Instruction: 4
+   4:           Calculate: Local Max Choices = Max Choices                              PASSED  Next Instruction: 6
+   6:             Compare: Dialog Type = Dialog Type Prompt?                            PASSED  Next Instruction: 9
+   9:                List: Dialog - Clear List                                          PASSED  Next Instruction: 28
+  28:                List: MNU - Row Count                                              PASSED  Next Instruction: 29
+  29:             Compare: List Row Count > 0?                                          FAILED  Next Instruction: 41
+  41:           Calculate: List Row = Local List Row                                    PASSED  Next Instruction: 42
+  42:           Calculate: Max Choices = Local Max Choices                              PASSED  Next Instruction: 43
+  43:           Calculate: Dialogs = Local Dialogs                                      PASSED  Next Instruction: 44
+  44:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.RF JSON Build List
+RETURNING TO: WA.Enhanced RF Constructor
+  10:                Call: RF JSON Build List                                           PASSED  Next Instruction: 12
+ENTERING: WA.DB!Exec SF Build RF JSON String
+SQL STATEMENT { SELECT dbo.usf_build_json_string ( NULL , NULL , 'Loc: BULK001' , 'LPN: ' , 'Combo LPN:PIRPUT024' , NULL , NULL , NULL , 'PLT BATCH NOT FOUND' , 'Replenishment' , NULL , 'PIRPUT024' , 'BOTTOM LPN' , 'FALSE' , '*' , 'PROMPT' )}
+---- "heading":"Replenishment","content":{"paragraph":"<scan style='color:red;'>PLT BATCH NOT FOUND</scan>","lines":["Loc: BULK001","LPN: ","Combo LPN:PIRPUT024"]},"prompt":{"default":"PIRPUT024","display_value":"BOTTOM LPN","masked":{"on":"FALSE","char":"*"}}
+-------- ( 1 row affected )
+   1:            Database: Exec SF Build RF JSON String                                 PASSED  Next Instruction: 3
+   3:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.DB!Exec SF Build RF JSON String
+RETURNING TO: WA.Enhanced RF Constructor
+  12:                Call: DB!Exec SF Build RF JSON String                              PASSED  Next Instruction: 14
+  14:           Calculate: SYS_JSON_DIALOG = RF JSON String                             PASSED  Next Instruction: 15
+  15:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.Enhanced RF Constructor
+RETURNING TO: WA.ORP - MUL PIR Merge
+  10:                Call: Enhanced RF Constructor                                      PASSED  Next Instruction: 11
+  11:              Dialog: PRMT-1:OPT-3:LINE-N                                          PASSED  Next Instruction: 12
+  12:             Compare: Dialog Field = ""?                                           FAILED  Next Instruction: 13
+ENTERING: WA.DBExec usp_orp_mul_pir_merge
+SQL STATEMENT { DECLARE @out_sysshort NVARCHAR ( 20 ) , @out_deadlock_flag INT , @out_merged_lpn NVARCHAR ( 22 ) EXEC [dbo].[usp_orp_mul_pir_merge] @out_sysshort = @out_sysshort OUTPUT , @out_deadlock_flag = @out_deadlock_flag OUTPUT , @in_employee_id = 'HQLLARSO' , @in_device_id = 'WT_36' , @in_wh_id = 'DE' , @in_fork_id = 'HQLLARSO' , @in_hu_id = NULL , @in_pir_merge_hu_id = 'PIRPUT024' , @in_dialog_field = 'PIRPUT024' , @out_merged_lpn = @out_merged_lpn OUTPUT SELECT @out_sysshort , @out_deadlock_flag , @out_merged_lpn}
+---- PLT BATCH NOT FOUND 0
+-------- ( 1 row affected )
+   1:            Database: Exec usp_orp_mul_pir_merge                                   PASSED  Next Instruction: 2
+   2:             Compare: Deadlock Flag = 1?                                           FAILED  Next Instruction: 4
+   4:             Compare: SYS_SHORTMSG = ""?                                           FAILED  Next Instruction: 6
+   6:              Return: FAIL                                                         FAILED  Next Instruction: -1
+LEAVING: WA.DBExec usp_orp_mul_pir_merge
+RETURNING TO: WA.ORP - MUL PIR Merge
+  13:                Call: DBExec usp_orp_mul_pir_merge                                 FAILED  Next Instruction: 9
+   9:           Calculate: ScrTxt: ORP - PIR Merge                                      PASSED  Next Instruction: 10
+ENTERING: WA.Enhanced RF Constructor
+   2:           Calculate: RF JSON String = ""                                          PASSED  Next Instruction: 3
+   3:           Calculate: SYS_JSON_DIALOG = ""                                         PASSED  Next Instruction: 4
+   4:           Calculate: RF JSON List String = ""                                     PASSED  Next Instruction: 6
+   6:           Calculate: RF Mask Character = "*"                                      PASSED  Next Instruction: 8
+ENTERING: WA.RF JSON Build LP Contents
+   1:             Compare: Dialog Type = Dialog Type List NoChoice?                     FAILED  Next Instruction: 23
+  23:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.RF JSON Build LP Contents
+RETURNING TO: WA.Enhanced RF Constructor
+   8:                Call: RF JSON Build LP Contents                                    PASSED  Next Instruction: 10
+ENTERING: WA.RF JSON Build List
+   2:           Calculate: Local Dialogs = Dialogs                                      PASSED  Next Instruction: 3
+   3:           Calculate: Local List Row = List Row                                    PASSED  Next Instruction: 4
+   4:           Calculate: Local Max Choices = Max Choices                              PASSED  Next Instruction: 6
+   6:             Compare: Dialog Type = Dialog Type Prompt?                            PASSED  Next Instruction: 9
+   9:                List: Dialog - Clear List                                          PASSED  Next Instruction: 28
+  28:                List: MNU - Row Count                                              PASSED  Next Instruction: 29
+  29:             Compare: List Row Count > 0?                                          FAILED  Next Instruction: 41
+  41:           Calculate: List Row = Local List Row                                    PASSED  Next Instruction: 42
+  42:           Calculate: Max Choices = Local Max Choices                              PASSED  Next Instruction: 43
+  43:           Calculate: Dialogs = Local Dialogs                                      PASSED  Next Instruction: 44
+  44:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.RF JSON Build List
+RETURNING TO: WA.Enhanced RF Constructor
+  10:                Call: RF JSON Build List                                           PASSED  Next Instruction: 12
+ENTERING: WA.DB!Exec SF Build RF JSON String
+SQL STATEMENT { SELECT dbo.usf_build_json_string ( NULL , NULL , 'Loc: BULK001' , 'LPN: ' , 'Combo LPN:PIRPUT024' , NULL , NULL , NULL , 'PLT BATCH NOT FOUND' , 'Replenishment' , NULL , 'PIRPUT024' , 'BOTTOM LPN' , 'FALSE' , '*' , 'PROMPT' )}
+---- "heading":"Replenishment","content":{"paragraph":"<scan style='color:red;'>PLT BATCH NOT FOUND</scan>","lines":["Loc: BULK001","LPN: ","Combo LPN:PIRPUT024"]},"prompt":{"default":"PIRPUT024","display_value":"BOTTOM LPN","masked":{"on":"FALSE","char":"*"}}
+-------- ( 1 row affected )
+   1:            Database: Exec SF Build RF JSON String                                 PASSED  Next Instruction: 3
+   3:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.DB!Exec SF Build RF JSON String
+RETURNING TO: WA.Enhanced RF Constructor
+  12:                Call: DB!Exec SF Build RF JSON String                              PASSED  Next Instruction: 14
+  14:           Calculate: SYS_JSON_DIALOG = RF JSON String                             PASSED  Next Instruction: 15
+  15:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.Enhanced RF Constructor
+RETURNING TO: WA.ORP - MUL PIR Merge
+  10:                Call: Enhanced RF Constructor                                      PASSED  Next Instruction: 11
+  11:              Dialog: PRMT-1:OPT-3:LINE-N                                          PASSED  Next Instruction: 12
+  12:             Compare: Dialog Field = ""?                                           FAILED  Next Instruction: 13
+ENTERING: WA.DBExec usp_orp_mul_pir_merge
+SQL STATEMENT { DECLARE @out_sysshort NVARCHAR ( 20 ) , @out_deadlock_flag INT , @out_merged_lpn NVARCHAR ( 22 ) EXEC [dbo].[usp_orp_mul_pir_merge] @out_sysshort = @out_sysshort OUTPUT , @out_deadlock_flag = @out_deadlock_flag OUTPUT , @in_employee_id = 'HQLLARSO' , @in_device_id = 'WT_36' , @in_wh_id = 'DE' , @in_fork_id = 'HQLLARSO' , @in_hu_id = NULL , @in_pir_merge_hu_id = 'PIRPUT024' , @in_dialog_field = 'PIRPUT024' , @out_merged_lpn = @out_merged_lpn OUTPUT SELECT @out_sysshort , @out_deadlock_flag , @out_merged_lpn}
+---- PLT BATCH NOT FOUND 0
+-------- ( 1 row affected )
+   1:            Database: Exec usp_orp_mul_pir_merge                                   PASSED  Next Instruction: 2
+   2:             Compare: Deadlock Flag = 1?                                           FAILED  Next Instruction: 4
+   4:             Compare: SYS_SHORTMSG = ""?                                           FAILED  Next Instruction: 6
+   6:              Return: FAIL                                                         FAILED  Next Instruction: -1
+LEAVING: WA.DBExec usp_orp_mul_pir_merge
+RETURNING TO: WA.ORP - MUL PIR Merge
+  13:                Call: DBExec usp_orp_mul_pir_merge                                 FAILED  Next Instruction: 9
+   9:           Calculate: ScrTxt: ORP - PIR Merge                                      PASSED  Next Instruction: 10
+ENTERING: WA.Enhanced RF Constructor
+   2:           Calculate: RF JSON String = ""                                          PASSED  Next Instruction: 3
+   3:           Calculate: SYS_JSON_DIALOG = ""                                         PASSED  Next Instruction: 4
+   4:           Calculate: RF JSON List String = ""                                     PASSED  Next Instruction: 6
+   6:           Calculate: RF Mask Character = "*"                                      PASSED  Next Instruction: 8
+ENTERING: WA.RF JSON Build LP Contents
+   1:             Compare: Dialog Type = Dialog Type List NoChoice?                     FAILED  Next Instruction: 23
+  23:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.RF JSON Build LP Contents
+RETURNING TO: WA.Enhanced RF Constructor
+   8:                Call: RF JSON Build LP Contents                                    PASSED  Next Instruction: 10
+ENTERING: WA.RF JSON Build List
+   2:           Calculate: Local Dialogs = Dialogs                                      PASSED  Next Instruction: 3
+   3:           Calculate: Local List Row = List Row                                    PASSED  Next Instruction: 4
+   4:           Calculate: Local Max Choices = Max Choices                              PASSED  Next Instruction: 6
+   6:             Compare: Dialog Type = Dialog Type Prompt?                            PASSED  Next Instruction: 9
+   9:                List: Dialog - Clear List                                          PASSED  Next Instruction: 28
+  28:                List: MNU - Row Count                                              PASSED  Next Instruction: 29
+  29:             Compare: List Row Count > 0?                                          FAILED  Next Instruction: 41
+  41:           Calculate: List Row = Local List Row                                    PASSED  Next Instruction: 42
+  42:           Calculate: Max Choices = Local Max Choices                              PASSED  Next Instruction: 43
+  43:           Calculate: Dialogs = Local Dialogs                                      PASSED  Next Instruction: 44
+  44:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.RF JSON Build List
+RETURNING TO: WA.Enhanced RF Constructor
+  10:                Call: RF JSON Build List                                           PASSED  Next Instruction: 12
+ENTERING: WA.DB!Exec SF Build RF JSON String
+SQL STATEMENT { SELECT dbo.usf_build_json_string ( NULL , NULL , 'Loc: BULK001' , 'LPN: ' , 'Combo LPN:PIRPUT024' , NULL , NULL , NULL , 'PLT BATCH NOT FOUND' , 'Replenishment' , NULL , 'PIRPUT024' , 'BOTTOM LPN' , 'FALSE' , '*' , 'PROMPT' )}
+---- "heading":"Replenishment","content":{"paragraph":"<scan style='color:red;'>PLT BATCH NOT FOUND</scan>","lines":["Loc: BULK001","LPN: ","Combo LPN:PIRPUT024"]},"prompt":{"default":"PIRPUT024","display_value":"BOTTOM LPN","masked":{"on":"FALSE","char":"*"}}
+-------- ( 1 row affected )
+   1:            Database: Exec SF Build RF JSON String                                 PASSED  Next Instruction: 3
+   3:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.DB!Exec SF Build RF JSON String
+RETURNING TO: WA.Enhanced RF Constructor
+  12:                Call: DB!Exec SF Build RF JSON String                              PASSED  Next Instruction: 14
+  14:           Calculate: SYS_JSON_DIALOG = RF JSON String                             PASSED  Next Instruction: 15
+  15:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.Enhanced RF Constructor
+RETURNING TO: WA.ORP - MUL PIR Merge
+  10:                Call: Enhanced RF Constructor                                      PASSED  Next Instruction: 11
+  11:              Dialog: PRMT-1:OPT-3:LINE-N                                          PASSED  Next Instruction: 12
+  12:             Compare: Dialog Field = ""?                                           FAILED  Next Instruction: 13
+ENTERING: WA.DBExec usp_orp_mul_pir_merge
+SQL STATEMENT { DECLARE @out_sysshort NVARCHAR ( 20 ) , @out_deadlock_flag INT , @out_merged_lpn NVARCHAR ( 22 ) EXEC [dbo].[usp_orp_mul_pir_merge] @out_sysshort = @out_sysshort OUTPUT , @out_deadlock_flag = @out_deadlock_flag OUTPUT , @in_employee_id = 'HQLLARSO' , @in_device_id = 'WT_36' , @in_wh_id = 'DE' , @in_fork_id = 'HQLLARSO' , @in_hu_id = NULL , @in_pir_merge_hu_id = 'PIRPUT024' , @in_dialog_field = 'PIRPUT024' , @out_merged_lpn = @out_merged_lpn OUTPUT SELECT @out_sysshort , @out_deadlock_flag , @out_merged_lpn}
+---- PLT BATCH NOT FOUND 0
+-------- ( 1 row affected )
+   1:            Database: Exec usp_orp_mul_pir_merge                                   PASSED  Next Instruction: 2
+   2:             Compare: Deadlock Flag = 1?                                           FAILED  Next Instruction: 4
+   4:             Compare: SYS_SHORTMSG = ""?                                           FAILED  Next Instruction: 6
+   6:              Return: FAIL                                                         FAILED  Next Instruction: -1
+LEAVING: WA.DBExec usp_orp_mul_pir_merge
+RETURNING TO: WA.ORP - MUL PIR Merge
+  13:                Call: DBExec usp_orp_mul_pir_merge                                 FAILED  Next Instruction: 9
+   9:           Calculate: ScrTxt: ORP - PIR Merge                                      PASSED  Next Instruction: 10
+ENTERING: WA.Enhanced RF Constructor
+   2:           Calculate: RF JSON String = ""                                          PASSED  Next Instruction: 3
+   3:           Calculate: SYS_JSON_DIALOG = ""                                         PASSED  Next Instruction: 4
+   4:           Calculate: RF JSON List String = ""                                     PASSED  Next Instruction: 6
+   6:           Calculate: RF Mask Character = "*"                                      PASSED  Next Instruction: 8
+ENTERING: WA.RF JSON Build LP Contents
+   1:             Compare: Dialog Type = Dialog Type List NoChoice?                     FAILED  Next Instruction: 23
+  23:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.RF JSON Build LP Contents
+RETURNING TO: WA.Enhanced RF Constructor
+   8:                Call: RF JSON Build LP Contents                                    PASSED  Next Instruction: 10
+ENTERING: WA.RF JSON Build List
+   2:           Calculate: Local Dialogs = Dialogs                                      PASSED  Next Instruction: 3
+   3:           Calculate: Local List Row = List Row                                    PASSED  Next Instruction: 4
+   4:           Calculate: Local Max Choices = Max Choices                              PASSED  Next Instruction: 6
+   6:             Compare: Dialog Type = Dialog Type Prompt?                            PASSED  Next Instruction: 9
+   9:                List: Dialog - Clear List                                          PASSED  Next Instruction: 28
+  28:                List: MNU - Row Count                                              PASSED  Next Instruction: 29
+  29:             Compare: List Row Count > 0?                                          FAILED  Next Instruction: 41
+  41:           Calculate: List Row = Local List Row                                    PASSED  Next Instruction: 42
+  42:           Calculate: Max Choices = Local Max Choices                              PASSED  Next Instruction: 43
+  43:           Calculate: Dialogs = Local Dialogs                                      PASSED  Next Instruction: 44
+  44:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.RF JSON Build List
+RETURNING TO: WA.Enhanced RF Constructor
+  10:                Call: RF JSON Build List                                           PASSED  Next Instruction: 12
+ENTERING: WA.DB!Exec SF Build RF JSON String
+SQL STATEMENT { SELECT dbo.usf_build_json_string ( NULL , NULL , 'Loc: BULK001' , 'LPN: ' , 'Combo LPN:PIRPUT024' , NULL , NULL , NULL , 'PLT BATCH NOT FOUND' , 'Replenishment' , NULL , 'PIRPUT024' , 'BOTTOM LPN' , 'FALSE' , '*' , 'PROMPT' )}
+---- "heading":"Replenishment","content":{"paragraph":"<scan style='color:red;'>PLT BATCH NOT FOUND</scan>","lines":["Loc: BULK001","LPN: ","Combo LPN:PIRPUT024"]},"prompt":{"default":"PIRPUT024","display_value":"BOTTOM LPN","masked":{"on":"FALSE","char":"*"}}
+-------- ( 1 row affected )
+   1:            Database: Exec SF Build RF JSON String                                 PASSED  Next Instruction: 3
+   3:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.DB!Exec SF Build RF JSON String
+RETURNING TO: WA.Enhanced RF Constructor
+  12:                Call: DB!Exec SF Build RF JSON String                              PASSED  Next Instruction: 14
+  14:           Calculate: SYS_JSON_DIALOG = RF JSON String                             PASSED  Next Instruction: 15
+  15:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.Enhanced RF Constructor
+RETURNING TO: WA.ORP - MUL PIR Merge
+  10:                Call: Enhanced RF Constructor                                      PASSED  Next Instruction: 11
+  11:              Dialog: PRMT-1:OPT-3:LINE-N                                          PASSED  Next Instruction: 12
+  12:             Compare: Dialog Field = ""?                                           FAILED  Next Instruction: 13
+ENTERING: WA.DBExec usp_orp_mul_pir_merge
+SQL STATEMENT { DECLARE @out_sysshort NVARCHAR ( 20 ) , @out_deadlock_flag INT , @out_merged_lpn NVARCHAR ( 22 ) EXEC [dbo].[usp_orp_mul_pir_merge] @out_sysshort = @out_sysshort OUTPUT , @out_deadlock_flag = @out_deadlock_flag OUTPUT , @in_employee_id = 'HQLLARSO' , @in_device_id = 'WT_36' , @in_wh_id = 'DE' , @in_fork_id = 'HQLLARSO' , @in_hu_id = NULL , @in_pir_merge_hu_id = 'PIRPUT024' , @in_dialog_field = 'SPT024' , @out_merged_lpn = @out_merged_lpn OUTPUT SELECT @out_sysshort , @out_deadlock_flag , @out_merged_lpn}
+---- PLT BATCH NOT FOUND 0
+-------- ( 1 row affected )
+   1:            Database: Exec usp_orp_mul_pir_merge                                   PASSED  Next Instruction: 2
+   2:             Compare: Deadlock Flag = 1?                                           FAILED  Next Instruction: 4
+   4:             Compare: SYS_SHORTMSG = ""?                                           FAILED  Next Instruction: 6
+   6:              Return: FAIL                                                         FAILED  Next Instruction: -1
+LEAVING: WA.DBExec usp_orp_mul_pir_merge
+RETURNING TO: WA.ORP - MUL PIR Merge
+  13:                Call: DBExec usp_orp_mul_pir_merge                                 FAILED  Next Instruction: 9
+   9:           Calculate: ScrTxt: ORP - PIR Merge                                      PASSED  Next Instruction: 10
+ENTERING: WA.Enhanced RF Constructor
+   2:           Calculate: RF JSON String = ""                                          PASSED  Next Instruction: 3
+   3:           Calculate: SYS_JSON_DIALOG = ""                                         PASSED  Next Instruction: 4
+   4:           Calculate: RF JSON List String = ""                                     PASSED  Next Instruction: 6
+   6:           Calculate: RF Mask Character = "*"                                      PASSED  Next Instruction: 8
+ENTERING: WA.RF JSON Build LP Contents
+   1:             Compare: Dialog Type = Dialog Type List NoChoice?                     FAILED  Next Instruction: 23
+  23:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.RF JSON Build LP Contents
+RETURNING TO: WA.Enhanced RF Constructor
+   8:                Call: RF JSON Build LP Contents                                    PASSED  Next Instruction: 10
+ENTERING: WA.RF JSON Build List
+   2:           Calculate: Local Dialogs = Dialogs                                      PASSED  Next Instruction: 3
+   3:           Calculate: Local List Row = List Row                                    PASSED  Next Instruction: 4
+   4:           Calculate: Local Max Choices = Max Choices                              PASSED  Next Instruction: 6
+   6:             Compare: Dialog Type = Dialog Type Prompt?                            PASSED  Next Instruction: 9
+   9:                List: Dialog - Clear List                                          PASSED  Next Instruction: 28
+  28:                List: MNU - Row Count                                              PASSED  Next Instruction: 29
+  29:             Compare: List Row Count > 0?                                          FAILED  Next Instruction: 41
+  41:           Calculate: List Row = Local List Row                                    PASSED  Next Instruction: 42
+  42:           Calculate: Max Choices = Local Max Choices                              PASSED  Next Instruction: 43
+  43:           Calculate: Dialogs = Local Dialogs                                      PASSED  Next Instruction: 44
+  44:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.RF JSON Build List
+RETURNING TO: WA.Enhanced RF Constructor
+  10:                Call: RF JSON Build List                                           PASSED  Next Instruction: 12
+ENTERING: WA.DB!Exec SF Build RF JSON String
+SQL STATEMENT { SELECT dbo.usf_build_json_string ( NULL , NULL , 'Loc: BULK001' , 'LPN: ' , 'Combo LPN:PIRPUT024' , NULL , NULL , NULL , 'PLT BATCH NOT FOUND' , 'Replenishment' , NULL , 'PIRPUT024' , 'BOTTOM LPN' , 'FALSE' , '*' , 'PROMPT' )}
+---- "heading":"Replenishment","content":{"paragraph":"<scan style='color:red;'>PLT BATCH NOT FOUND</scan>","lines":["Loc: BULK001","LPN: ","Combo LPN:PIRPUT024"]},"prompt":{"default":"PIRPUT024","display_value":"BOTTOM LPN","masked":{"on":"FALSE","char":"*"}}
+-------- ( 1 row affected )
+   1:            Database: Exec SF Build RF JSON String                                 PASSED  Next Instruction: 3
+   3:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.DB!Exec SF Build RF JSON String
+RETURNING TO: WA.Enhanced RF Constructor
+  12:                Call: DB!Exec SF Build RF JSON String                              PASSED  Next Instruction: 14
+  14:           Calculate: SYS_JSON_DIALOG = RF JSON String                             PASSED  Next Instruction: 15
+  15:              Return: PASS                                                         PASSED  Next Instruction: 0
+LEAVING: WA.Enhanced RF Constructor
+RETURNING TO: WA.ORP - MUL PIR Merge
+  10:                Call: Enhanced RF Constructor                                      PASSED  Next Instruction: 11
